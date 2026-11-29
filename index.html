@@ -1556,14 +1556,14 @@ function answer(i,btn){
     document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
     if(first){stars++;cur.res='star';if(ctx.kind==='fails'||ctx.kind==='redo')removeFail(cur)}else cur.res='ok';
     const m=withName(pick(cur.lang==='en'?GOOD_EN:GOOD_ES));
-    $('fb').className='feedback good';$('fb').innerHTML=(first?'⭐ ':'')+m;sGood();speak([[m,cur.lang]]);
+    $('fb').className='feedback good';$('fb').innerHTML=(first?'⭐ ':'')+m+(first?'':'<small>'+cur.h+'</small>');sGood();speak([[m,cur.lang]]);
     $('next').hidden=false;$('next').textContent=qi===qs.length-1?L(cur.lang).last:L(cur.lang).next;$('next').focus({preventScroll:true});
   }else{
     if(first){addFail(cur);roundFails.push(cur)}
     first=false;btn.classList.add('wrong');btn.disabled=true;sBad();
     $('fb').className='feedback bad';
     const t=L(cur.lang).oops;
-    $('fb').innerHTML=t+'<small>'+cur.h+'</small>';speak([[t,cur.lang],[cur.h.replace(/→/g,', then '),cur.lang]]);
+    $('fb').innerHTML=t;speak([[t,cur.lang]]);
   }
   updateFailCount();
 }
