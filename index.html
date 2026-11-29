@@ -1118,10 +1118,104 @@ const QBANK={
     ['La salud se cuida con alimentación, aseo, deporte, tiempo libre y…','🌙','descanso',['chucherías','pantallas'],'Las partes de la salud: alimentación, aseo, deporte, tiempo libre y <b>descanso</b>.'],
   ],
 };
+/* Why a WRONG option is wrong: explain what the chosen option means, without giving away the right answer. */
+const WHY={
+ 'tía':'La tía es la hermana de tu mamá o de tu papá.','hermana':'Tu hermana es la otra hija de tus papás.','prima':'La prima es la hija de tus tíos.',
+ 'tío':'El tío es el hermano de tu mamá o de tu papá.','hermano':'Tu hermano es el otro hijo de tus papás.','primo':'El primo es el hijo de tus tíos.',
+ 'abuelo':'El abuelo es el papá de tu mamá o de tu papá.','abuela':'La abuela es la mamá de tu mamá o de tu papá.','madre':'La madre es la mamá: la que tiene a los hijos.',
+ 'nieto':'El nieto es el hijo de tu hijo o de tu hija.','nieta':'La nieta es la hija de tu hijo o de tu hija.','padre':'El padre es el papá: el que tiene a los hijos.',
+ 'Todas son iguales':'¿Tu familia es igual que la de tus amigos? Unas son grandes, otras pequeñas…','Todas tienen 4 personas':'Hay familias con 2 personas, con 3, con 6…',
+ 'Nunca hablan':'En una familia se habla mucho: se cuentan las cosas.','Cada uno va a lo suyo':'En una familia no van cada uno a lo suyo.',
+ 'Ir solos al cole':'Al cole los niños no van solos.','Conducir el autobús':'Conducir el autobús es el trabajo del conductor.','Dar clase en el cole':'Dar clase es el trabajo de la profe.',
+ 'Apagar fuegos':'Apagar fuegos es el trabajo de los bomberos.','Trabajar de policía':'Ser policía es un trabajo, no algo de familia.','Pilotar un avión':'Pilotar un avión es el trabajo del piloto.',
+ 'En el aseo':'El aseo es para hacer pis y lavarnos las manos.','En la biblioteca':'En la biblioteca leemos libros en silencio.','En el gimnasio':'En el gimnasio hacemos Educación Física.',
+ 'En el patio':'El patio es para jugar en el recreo.','En el aula':'En el aula damos clase con la profe.','En el comedor':'En el comedor comemos.',
+ 'El gimnasio':'El gimnasio sí está en el cole: allí hacemos Educación Física.','La biblioteca':'La biblioteca sí está en el cole: allí leemos libros.',
+ 'Gritar':'Gritar molesta a los que están leyendo.','Correr':'Si corres, puedes chocarte y hacer ruido.','Tirar el papel al suelo':'El suelo se queda sucio y alguien tiene que recogerlo.',
+ 'Dejar el grifo abierto':'Dejar el grifo abierto gasta mucha agua.','Hablar todos a la vez':'Si hablamos todos a la vez, no nos entendemos.','Subirse a la mesa':'Subirse a la mesa es peligroso: te puedes caer.',
+ 'Dejar las pelotas por el suelo':'Alguien puede tropezar con las pelotas.','Romper los aros':'Si rompes el material, nadie más puede usarlo.','Empujar a los demás':'Empujar hace daño a los demás.',
+ 'Quitar la pelota':'Quitar la pelota a otro no es jugar bien.','Tirar la comida':'La comida no se tira: es para comer.','Correr con la bandeja':'Corriendo con la bandeja se te puede caer todo.',
+ 'El bombero':'El bombero trabaja apagando fuegos, no en el cole.','La policía':'La policía trabaja en la calle y en la comisaría.','El policía':'El policía trabaja en la calle y en la comisaría.',
+ 'La profesora':'La profesora sí trabaja en el cole: nos da clase.','El conserje':'El conserje sí trabaja en el cole: abre la puerta y cuida el edificio.','El cocinero':'El cocinero hace la comida en el comedor.',
+ 'Escoba y cubo':'La escoba y el cubo son para limpiar.','Una manguera':'La manguera es para regar o para los bomberos.','Libros y pizarra':'Los libros y la pizarra son para dar clase.',
+ 'Una sartén':'La sartén es para cocinar.','Tiza y pizarra':'La tiza y la pizarra son para dar clase.','Una escoba':'La escoba es para barrer.',
+ 'Se pegan':'Pegar hace daño. Eso no lo hace un amigo.','Se quitan las cosas':'Quitar las cosas enfada a los demás.','Se esconden los juguetes':'Esconder los juguetes no es jugar juntos.',
+ 'Se insultan':'Insultar hace daño y pone triste.','Se enfadan siempre':'Si se enfadan siempre, no lo pasan bien juntos.','No se hablan':'Los amigos se hablan y se cuentan cosas.',
+ 'Me río de ella':'Si te ríes, se pondrá más triste.','Me voy corriendo':'Si te vas, se queda sola en el suelo.','Me como la mía delante':'Comerte la tuya delante no le ayuda nada.','Se la escondo':'Esconder la merienda es una broma que no gusta.',
+ 'En la luna':'¡A la luna solo van los astronautas!','Debajo del mar':'¡Debajo del mar viven los peces!','En el fondo del mar':'¡En el fondo del mar viven los peces!',
+ 'En la estantería':'En la estantería se guardan cosas.','En el proyector':'El proyector es un aparato que pone la imagen en la pantalla.','El pupitre':'El pupitre es la mesa donde te sientas.',
+ 'La estantería':'La estantería es para guardar cosas.','En la pantalla':'En la pantalla se ven vídeos.','pantalla':'La pantalla es donde vemos los vídeos.','estantería':'La estantería es un mueble para guardar cosas.',
+ 'La lámina':'La lámina es un dibujo grande colgado en la pared.','dormir más':'Para dormir no hacen falta palabras.','correr más rápido':'Para correr no hacen falta palabras.',
+ 'En una casa':'En una casa suele vivir una sola familia.','En un bloque de pisos':'En un bloque de pisos viven muchas familias, cada una en su piso.',
+ 'Una casa':'Una casa es más pequeña: en ella vive una sola familia.','Un colegio':'El colegio es donde vamos a clase.','Un bloque de pisos':'Un bloque de pisos es alto y tiene muchas ventanas: viven muchas familias.',
+ 'Una tienda':'Una tienda es para comprar cosas.','Solo en tiendas':'En las tiendas se compra, no se vive.','En el colegio':'Al colegio vamos a aprender, no a vivir.',
+ 'La puerta':'La puerta es por donde entramos.','La fachada':'La fachada es la parte de delante del edificio.','Por la puerta':'Por la puerta entran las personas.','Por la ventana':'Por la ventana entra la luz.',
+ 'Por la chimenea':'Por la chimenea sale el humo.','Por el tejado':'El tejado cubre la casa por arriba.','El tejado':'El tejado está arriba y protege de la lluvia.','La chimenea':'Por la chimenea sale el humo.',
+ 'moderna':'Una casa moderna tiene mucho cristal y líneas rectas.','antigua':'Una casa antigua tiene piedra vieja y madera.',
+ 'En la cocina':'En la cocina se hace la comida.','En el baño':'En el baño nos duchamos y nos lavamos.','En el salón':'En el salón vemos la tele y estamos en familia.','En el dormitorio':'En el dormitorio dormimos.',
+ 'Un horno':'El horno es para cocinar: está en la cocina.','Un lavabo':'El lavabo es para lavarse: está en el baño.','Una cocina de fuegos':'La cocina de fuegos es para cocinar.',
+ 'Una bañera':'La bañera está en el baño.','Una cama':'La cama sí está en el dormitorio: ahí dormimos.','Un armario':'El armario sí está en el dormitorio: ahí guardamos la ropa.',
+ 'Aulas y gimnasio':'Aulas y gimnasio hay en el colegio, no en casa.','Solo una cocina':'Una casa tiene más habitaciones: ¿dónde dormirías?',
+ 'desde abajo':'Desde abajo solo verías el suelo.','de lado':'De lado se ve la fachada.',
+ 'Con papel':'El papel se rompe: no aguanta una casa.','Con plastilina':'La plastilina es blanda: es para jugar.','De ladrillo':'Si fueran de ladrillo, no entraría la luz.','De tela':'La tela no deja ver bien y no cierra.',
+ 'De cristal de colores':'Hay alguna, pero casi todas son de otra cosa.','De papel':'El papel se rompe enseguida.','Con cola de papel':'La cola de papel es para pegar papeles.','Con agua':'El agua sola no pega nada.',
+ 'Con ladrillos':'Con ladrillos sí se construyen casas.','Con madera':'Con madera sí se construyen casas.','De cristal':'El cristal es transparente: se ve a través.','De plástico':'El plástico es de los juguetes, no de los muros antiguos.',
+ 'El fontanero':'El fontanero arregla los grifos y las tuberías.','La cartera':'La cartera reparte las cartas.','El albañil':'El albañil pone los ladrillos.','La carpintera':'La carpintera trabaja con madera.',
+ 'El electricista':'El electricista pone la luz y los enchufes.','La arquitecta':'La arquitecta dibuja el plano de la casa.',
+ 'Pintar la fachada':'Pintar es de lo último: primero hay que hacer la casa.','Poner las cortinas':'Las cortinas se ponen cuando la casa ya está hecha.',
+ 'Dibujar el plano':'El plano se dibuja antes de empezar.','Hacer los cimientos':'Los cimientos se hacen al principio: son la base.',
+ 'Solo mamá':'Mamá sola no puede con todo: ¿y los demás?','Nadie':'Si nadie ayuda, la casa se queda sin hacer.','Jugar a la consola':'Jugar a la consola es para pasarlo bien, no es una tarea.',
+ 'Ver dibujos':'Ver dibujos es para pasarlo bien, no es una tarea.','Ir al parque':'Ir al parque es para jugar, no es una tarea.','Leer un cómic':'Leer un cómic es para pasarlo bien, no es una tarea.',
+ 'Saltar en el sofá':'Saltar en el sofá no ayuda: ¡lo puedes romper!','Dibujar en la pared':'Dibujar en la pared la ensucia.','Ver la tele':'Ver la tele es para descansar, no es una tarea.','Dormir la siesta':'Dormir la siesta es descansar, no es una tarea.',
+ 'La tele':'La tele es para ver dibujos y películas.','La plancha':'La plancha quita las arrugas de la ropa.','La aspiradora':'La aspiradora quita el polvo del suelo.','El microondas':'El microondas calienta la comida.',
+ 'La fregona':'La fregona limpia el suelo.','El cepillo de dientes':'El cepillo es para los dientes.','Hacer la cama':'La cama se hace en el dormitorio.','Ducharse':'Nos duchamos en el baño.',
+ 'Hacer la comida':'La comida se hace en la cocina.','Fregar los platos':'Los platos se friegan en la cocina.',
+ 'orejas':'Las orejas están en la cabeza.','pelo':'El pelo está en la cabeza.','En el tronco':'En el tronco están el pecho y la barriga.','En las extremidades':'Las extremidades son los brazos y las piernas.',
+ 'En la cabeza':'En la cabeza están la cara, el pelo y las orejas.','cabezas':'Solo tenemos una cabeza.','troncos':'Solo tenemos un tronco.','La cara':'La cara está en la cabeza.','El pecho':'El pecho está en el tronco.',
+ 'La oreja':'La oreja está en la cabeza.','El vientre':'El vientre (la barriga) está en el tronco.','La mano':'La mano está al final del brazo.','El codo':'El codo está en medio del brazo.',
+ 'El pie':'El pie está al final de la pierna.','La rodilla':'La rodilla está en medio de la pierna.','La mejilla':'La mejilla está a los lados de la nariz.','La barbilla':'La barbilla está debajo de la boca.',
+ 'La frente':'La frente está encima de las cejas.','La ceja':'La ceja son los pelitos encima de los ojos.','Con la boca':'Con la boca comemos y hablamos.','Con la ceja':'Las cejas no sirven para eso: protegen los ojos.',
+ 'Con las mejillas':'Las mejillas no sirven para eso.','Con la frente':'La frente no sirve para eso.','Con la nariz':'Con la nariz olemos.','Las uñas':'Las uñas están en los dedos, no nos mueven.','El pelo':'El pelo no nos mueve.',
+ 'Los huesos':'Los huesos son duros y están por dentro.','Los músculos':'Los músculos son blandos y tiran de los huesos.','La piel':'La piel nos cubre por fuera.',
+ 'un globo':'Un globo es blando y se pincha.','una goma elástica':'Una goma elástica se estira.','una piedra':'Una piedra es dura: no se estira.','un tronco':'Un tronco es duro: no se estira.',
+ 'Mejillas':'Las mejillas están en la cara.','Cejas':'Las cejas están encima de los ojos.','El tobillo':'El tobillo une el pie con la pierna.','La muñeca':'La muñeca une la mano con el brazo.',
+ 'La cadera':'La cadera une la pierna con el tronco.','El hombro':'El hombro une el brazo con el tronco.',
+ 'El oído':'El oído es para oír.','El gusto':'El gusto es para los sabores.','La vista':'La vista es para ver.','El olfato':'El olfato es para oler.','El tacto':'El tacto es para tocar.',
+ 'La nariz':'La nariz es para oler.','La lengua':'La lengua es para los sabores.','El ojo':'El ojo es para ver.','Solo con el oído':'¿Una mandarina hace ruido? ¡Piensa en más sentidos!','Con ninguno':'¡Seguro que la puedes ver y tocar!',
+ 'Tristeza':'Con tristeza lloramos o tenemos pena.','Enfado':'Con enfado fruncimos el ceño y estamos rabiosos.','Alegría':'Con alegría sonreímos y estamos contentos.',
+ 'Sorpresa':'Con sorpresa abrimos mucho los ojos y la boca: ¡oh!','Miedo':'Con miedo temblamos y queremos escondernos.','Asco':'Con asco arrugamos la nariz: ¡puaj!',
+ 'hambre':'Hambre es cuando quieres comer.','alegría':'Alegría es estar contento.','triste':'Triste es tener pena.','asustado':'Asustado es tener miedo.',
+ 'Leche y derivados':'En «Leche y derivados» van la leche, el queso y el yogur.','Frutas y verduras':'En «Frutas y verduras» van la manzana, el pimiento…',
+ 'Huevos, carne y pescado':'En «Huevos, carne y pescado» van el pollo, el salmón…','Cereales, patatas y legumbres':'En «Cereales, patatas y legumbres» van el pan, el arroz, las lentejas…',
+ 'Chucherías':'Las chucherías tienen mucho azúcar: solo de vez en cuando.','Donuts':'Los donuts tienen mucho azúcar: solo de vez en cuando.','Bollos':'Los bollos tienen mucho azúcar: solo de vez en cuando.',
+ 'El donut':'El donut tiene mucho azúcar.','La magdalena':'La magdalena tiene mucho azúcar.','La hamburguesa':'La hamburguesa está rica, pero tiene mucha grasa.',
+ 'Agua':'El agua hay que beberla todos los días.','Verduras':'Las verduras son muy sanas.','siempre lo mismo':'Si comes siempre lo mismo, al cuerpo le faltan cosas.','solo dulces':'Solo dulces es malo para los dientes y el cuerpo.',
+ 'La cuchara':'La cuchara es para comer.','La pala de ping-pong':'La pala es para jugar al ping-pong.','La raqueta':'La raqueta es para jugar al tenis.','El tenedor':'El tenedor es para comer.','La pelota':'La pelota es para jugar.',
+ 'La toalla':'La toalla es para secarnos.','La esponja':'La esponja es para enjabonarnos.','El peine':'El peine es para peinarnos.','El jabón':'El jabón es para lavarnos.','El champú':'El champú sí sirve: lava el pelo.',
+ 'Cepillarse los dientes':'Los dientes se cepillan después de comer.','Irse a dormir':'Dormir es por la noche, no antes de comer.','Ponerse el pijama':'El pijama es para irse a la cama.','Lavarse los pies':'Los pies se lavan en la ducha.',
+ 'Comiendo muchas chuches':'Las chuches estropean los dientes.','No lavándolos nunca':'Si no los lavas, se ponen malitos.','Salgo en bañador':'¡En bañador pasarías muchísimo frío!','Me mojo el pelo':'Con el pelo mojado pasas más frío.',
+ 'Me quedo al sol sin nada':'Sin protección el sol te quema la piel.','Me quito la gorra':'La gorra te protege la cabeza del sol.','Me limpio con la manga':'La manga se queda sucia y con gérmenes.','No hago nada':'Si no haces nada, los mocos se quedan ahí.',
+ 'No ducharnos nunca':'Sin ducharnos, el cuerpo se ensucia.','Comer solo chuches':'Las chuches no cuidan el cuerpo.','crecer':'Los gérmenes no nos hacen crecer.','correr':'Los gérmenes no nos hacen correr.',
+ 'Soplando':'Soplando no se van los gérmenes.','Con purpurina':'¡La purpurina solo brilla, no limpia!',
+ 'Natación':'La natación es nadar en la piscina.','Fútbol':'En el fútbol se da patadas al balón para meter gol.','Kárate':'En el kárate se dan golpes y patadas con kimono.',
+ 'Baloncesto':'En el baloncesto se mete la pelota en la canasta.','Tenis':'En el tenis se juega con raqueta.',
+ 'Bañador y gafas':'El bañador y las gafas son para nadar.','Patines y casco':'Los patines y el casco son para patinar.','Raqueta y pelota':'La raqueta y la pelota son para el tenis.',
+ 'El niño que ve la tele':'Viendo la tele estamos quietos.','La niña tumbada en el sofá':'Tumbada en el sofá estás quieta.','Cuando vemos la tele':'Viendo la tele estamos quietos.','Cuando dormimos':'Durmiendo estamos quietos.',
+ '1 hora':'¡1 hora es poquísimo para descansar!','5 horas':'5 horas es poco para un niño.','tienes mucha energía':'Si duermes poco, no tienes energía.','te sientes genial':'Si duermes poco, no te sientes bien.',
+ 'estás de mal humor':'Cuando duermes bien, no estás de mal humor.','sientes cansancio':'Si has dormido bien, no tienes cansancio.',
+ 'Para hacer la compra':'La compra es una tarea, no tiempo libre.','Para ir al médico':'Ir al médico no es tiempo libre.','Dormir':'Para dormir no hace falta nadie más.','Lavarnos los dientes':'Lavarse los dientes es aseo, no tiempo libre.',
+ 'Dormir muy poco':'Dormir poco nos cansa.','No hacer nada de ejercicio':'Sin ejercicio, el cuerpo se pone débil.','chucherías':'Las chucherías no cuidan la salud.','pantallas':'Muchas pantallas no cuidan la salud.',
+ '3':'Cuenta: vista, oído, olfato, gusto, tacto… ¡son más!','10':'Cuenta: vista, oído, olfato, gusto, tacto… ¡no son tantos!',
+ 'CICONA':'Así no se escribe: mira bien cada vocal.','CACANA':'Así no se escribe: mira bien cada vocal.','SILÓN':'Así no se escribe: mira bien cada vocal.','SOLÁN':'Así no se escribe: mira bien cada vocal.',
+ 'DURMITERAO':'Así no se escribe: mira bien cada vocal.','DARMATORIA':'Así no se escribe: mira bien cada vocal.','BEÑA':'Así no se escribe: mira bien cada vocal.','BIÑO':'Así no se escribe: mira bien cada vocal.',
+};
+const WHY_Q={ // option meaning depends on the question
+ 'Dentro':'Dentro es bajo techo, entre las paredes del cole.','Fuera':'Fuera es al aire libre, sin techo.','No':'La fruta viene del campo y la tocan muchas manos.',
+};
 for(const k in QBANK)G[k]=()=>{const it=pick(QBANK[k]);const [q,e,ok,no,h]=it;
   const wrong=shuffle(no).slice(0,2);
   return{q,say:q.includes('_ ')?'Completa con las vocales. ¿Qué habitación es?':q.replace(/_+/g,'…'),v:e?`<div class="big">${e}</div>`:'',
-    o:shuffle([ok,...wrong]).map(x=>({label:x,value:x})),a:ok,h,wide:[ok,...wrong].some(x=>x.length>16)}};
+    o:shuffle([ok,...wrong]).map(x=>({label:x,value:x,why:x===ok?'':(WHY_Q[x]||WHY[x]||'')})),a:ok,h,wide:[ok,...wrong].some(x=>x.length>16)}};
 
 /* ================= MATEMÁTICAS · Unidad 1 · Los números hasta el 10 ================= */
 const NUMW=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'];
@@ -1563,7 +1657,7 @@ function answer(i,btn){
     first=false;btn.classList.add('wrong');btn.disabled=true;sBad();
     $('fb').className='feedback bad';
     const t=L(cur.lang).oops;
-    $('fb').innerHTML=t;speak([[t,cur.lang]]);
+    $('fb').innerHTML=t+(o.why?'<small>'+o.why+'</small>':'');speak(o.why?[[t,cur.lang],[o.why,cur.lang]]:[[t,cur.lang]]);
   }
   updateFailCount();
 }
