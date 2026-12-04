@@ -723,6 +723,62 @@ const G={
     return{q:'¿Qué palabra es?',say:'Mira el dibujo. ¿Qué palabra es? Léelas bien.',v:`<div class="big">${e}</div>`,
       o:shuffle(g).map(x=>({label:`<span class="lword">${x[0]}</span>`,value:x[0]})),a:w,h:`Es <b>${w}</b> ${e}.`}},
 
+  /* ---------- Lengua · Unidad 3: S, T, D, N, F · un, una, unos, unas ---------- */
+  l3Primera(){const W=[['sapo','🐸'],['seta','🍄'],['sol','☀️'],['sofá','🛋️'],['silla','🪑'],['sirena','🧜‍♀️'],['sandía','🍉'],
+      ['tomate','🍅'],['tele','📺'],['tesoro','💰'],['tortuga','🐢'],['taza','☕'],['tren','🚂'],['dado','🎲'],['dedo','☝️'],['diente','🦷'],['delfín','🐬'],['diamante','💎'],['diana','🎯'],
+      ['nube','☁️'],['nido','🪺'],['nariz','👃'],['naranja','🍊'],['nieve','❄️'],['foca','🦭'],['fuente','⛲'],['fresa','🍓'],['flor','🌸'],['fiesta','🎉']];
+    const [w,e]=pick(W);const L0=w[0];const others=shuffle(['s','t','d','n','f'].filter(x=>x!==L0)).slice(0,2);
+    return{q:'¿Con qué letra empieza?',say:`${w}. ¿Con qué letra empieza ${w}?`,v:`<div class="big">${e}</div>`,
+      o:shuffle([L0,...others]).map(x=>({label:`<span class="num">${x.toUpperCase()} ${x}</span>`,value:x})),a:L0,h:`<b>${w}</b> empieza por <b>${L0}</b>: ${L0}… ${w}.`}},
+  l3DondeSuena(){const S=[['sol','☀️','i'],['sapo','🐸','i'],['seta','🍄','i'],['silla','🪑','i'],['autobús','🚌','f'],['gafas','🕶️','f'],['lápiz','✏️','x'],['dos','2️⃣','f'],['tres','3️⃣','f'],['zapatos','👞','f']].filter(x=>x[2]!=='x');
+    const N=[['nube','☁️','i'],['nido','🪺','i'],['nariz','👃','i'],['naranja','🍊','i'],['león','🦁','f'],['camión','🚚','f'],['avión','✈️','f'],['pan','🍞','f'],['tren','🚂','f'],['botón','🔘','f']];
+    const L=Math.random()<.5?'s':'n';const [w,e,p]=pick(L==='s'?S:N);
+    return{q:`¿Dónde suena la <b>${L.toUpperCase()}</b>?`,say:`${w}. ¿La ${L==='s'?'ese':'ene'} suena al principio o al final?`,v:`<div class="big">${e}</div>`,
+      o:[{label:'⬅️ al inicio',value:'i'},{label:'al final ➡️',value:'f'}],a:p,h:p==='i'?`<b>${w}</b>: la ${L} suena al <b>inicio</b>.`:`<b>${w}</b>: la ${L} suena al <b>final</b>.`}},
+  l3Silaba(){const W=[['mesa','🍽️',['me','sa']],['sopa','🍲',['so','pa']],['sapo','🐸',['sa','po']],['seta','🍄',['se','ta']],['tele','📺',['te','le']],['lata','🥫',['la','ta']],
+      ['tomate','🍅',['to','ma','te']],['pato','🦆',['pa','to']],['dado','🎲',['da','do']],['dedo','☝️',['de','do']],['moneda','🪙',['mo','ne','da']],['nido','🪺',['ni','do']],
+      ['luna','🌙',['lu','na']],['nube','☁️',['nu','be']],['foca','🦭',['fo','ca']],['sofá','🛋️',['so','fá']],['mofeta','🦨',['mo','fe','ta']],['jirafa','🦒',['ji','ra','fa']],['pino','🌲',['pi','no']]];
+    const [w,e,sy]=pick(W);const cand=sy.map((s,i)=>i).filter(i=>/^[stdnf][aeiou]$/.test(sy[i]));const i=pick(cand);const ans=sy[i];
+    const fam=[];'stdnf'.split('').forEach(c=>'aeiou'.split('').forEach(v=>fam.push(c+v)));
+    const near=shuffle(fam.filter(s=>s!==ans&&(s[0]===ans[0]||s[1]===ans[1])));const opts=shuffle([ans,near[0],near[1]]);
+    return{q:'¿Qué sílaba falta?',say:'Mira el dibujo. ¿Qué sílaba falta?',v:`<div class="big">${e}</div><div class="eq lword">${sy.map((s,k)=>k===i?'<b>__</b>':s).join('')}</div>`,
+      o:opts.map(x=>({label:`<span class="num">${x}</span>`,value:x})),a:ans,h:`Es <b>${sy.join('-')}</b>: falta <b>${ans}</b>.`}},
+  l3Inversa(){const W=[['isla','🏝️','is','la'],['escoba','🧹','es','coba'],['ostra','🦪','os','tra'],['ancla','⚓','an','cla'],['ensalada','🥗','en','salada'],['antena','📡','an','tena'],['enfermera','🧑‍⚕️','en','fermera'],['insecto','🐞','in','secto']];
+    const [w,e,ans,rest]=pick(W);const pool=ans.endsWith('s')?['as','es','is','os','us']:['an','en','in','on','un'];const opts=shuffle([ans,...shuffle(pool.filter(x=>x!==ans)).slice(0,2)]);
+    return{q:'¿Cómo empieza?',say:`${w}. ¿Cómo empieza ${w}?`,v:`<div class="big">${e}</div><div class="eq lword"><b>__</b>${rest}</div>`,
+      o:opts.map(x=>({label:`<span class="num">${x}</span>`,value:x})),a:ans,h:`<b>${w}</b> empieza por <b>${ans}</b>: ${ans}-${rest}.`}},
+  l3Sobra(){const W=[['pantalón','👖',['pan','ta','lón'],'na'],['antena','📡',['an','te','na'],'lo'],['tomate','🍅',['to','ma','te'],'su'],['moneda','🪙',['mo','ne','da'],'fi'],
+      ['sofá','🛋️',['so','fá'],'te'],['dedo','☝️',['de','do'],'na'],['foca','🦭',['fo','ca'],'sa'],['tesoro','💰',['te','so','ro'],'di'],['nido','🪺',['ni','do'],'fe']];
+    const [w,e,sy,x]=pick(W);const pos=R(0,sy.length);const show=[...sy.slice(0,pos),x,...sy.slice(pos)];
+    return{q:'¿Qué sílaba <b>SOBRA</b>?',say:`Mira el dibujo: ${w}. ¿Qué sílaba sobra?`,v:`<div class="big">${e}</div>`,
+      o:show.map((s,k)=>({label:`<span class="num">${s}</span>`,value:s===x&&k===pos?'x':'s'+k})),a:'x',h:`Es <b>${sy.join('-')}</b>: sobra <b>${x}</b>.`}},
+  /* un, una, unos, unas */
+  l3Articulo(){const W=[['delfín','delfines','🐬','m'],['medusa','medusas','🪼','f'],['tonel','toneles','🛢️','m'],['pelota','pelotas','⚽','f'],['lata','latas','🥫','f'],['papel','papeles','📄','m'],
+      ['foca','focas','🦭','f'],['diamante','diamantes','💎','m'],['moneda','monedas','🪙','f'],['espada','espadas','🗡️','f'],['peine','peines','🪮','m'],['pez','peces','🐟','m'],
+      ['mofeta','mofetas','🦨','f'],['barco','barcos','⛵','m'],['estrella','estrellas','⭐','f'],['nido','nidos','🪺','m'],['nube','nubes','☁️','f'],['dado','dados','🎲','m']];
+    const [s,p,e,g]=pick(W);const pl=Math.random()<.5;const ans=pl?(g==='m'?'unos':'unas'):(g==='m'?'un':'una');
+    return{q:'¿Un, una, unos o unas?',say:`Mira: ${pl?p:s}. ¿Qué palabra va delante?`,v:`<div class="big">${e.repeat(pl?R(2,3):1)}</div><div class="eq lword"><b>___</b> ${pl?p:s}</div>`,
+      o:['un','una','unos','unas'].map(x=>({label:`<span class="num">${x}</span>`,value:x})),a:ans,
+      h:`<b>${ans} ${pl?p:s}</b>. ${pl?'Son muchos':'Es uno solo'} y ${g==='m'?'decimos «el»':'decimos «la»'}: ${g==='m'?'el':'la'} ${s}.`}},
+  l3Frase(){const W=[['mofeta','mofetas','🦨','f'],['delfín','delfines','🐬','m'],['medusa','medusas','🪼','f'],['foca','focas','🦭','f'],['pez','peces','🐟','m'],['moneda','monedas','🪙','f'],['diamante','diamantes','💎','m']];
+    const [a,b]=shuffle(W).slice(0,2);const art=(x,pl)=>pl?(x[3]==='m'?'unos':'unas'):(x[3]==='m'?'un':'una');const w=(x,pl)=>pl?x[1]:x[0];
+    const right=`${art(a,0)} ${w(a,0)} y ${art(b,1)} ${w(b,1)}`,wrong=`${art(a,1)} ${w(a,1)} y ${art(b,0)} ${w(b,0)}`;const cap=t=>t[0].toUpperCase()+t.slice(1)+'.';
+    return{q:'¿Qué hay? Lee y elige.',say:'Mira el dibujo. ¿Qué frase está bien?',v:`<div class="big">${a[2]}&nbsp;&nbsp;${b[2].repeat(3)}</div>`,
+      o:shuffle([[cap(right),'ok'],[cap(wrong),'x']]).map(x=>({label:`<span class="lword" style="font-size:24px">${x[0]}</span>`,value:x[1]})),a:'ok',h:`Hay <b>${right}</b>.`}},
+  /* Leer frases y materiales */
+  l3LeeFrase(){const F=[['El pato aletea.','🦆'],['Damián está nadando.','🏊'],['Manuel está patinando.','⛸️'],['El día está soleado.','☀️'],['Nadia peina a Sonia.','💇‍♀️'],
+      ['Están en una fiesta.','🎉'],['Fátima se sentó en el sofá.','🛋️'],['La luna ilumina las olas.','🌙'],['Pinta mi nido.','🪺'],['Tiende una falda.','👗'],['Monta en moto.','🏍️'],
+      ['Matías toma palomitas.','🍿'],['Talía salta y salta.','🏃‍♀️'],['Amal salió a las seis.','🕕'],['Isis se asea.','🛁'],['El elefante tiene trompa.','🐘'],['Los patos nadan.','🦢']];
+    const s=shuffle(F).slice(0,3);const [t]=s[0];
+    return{q:'Lee la frase y toca su dibujo',say:'Lee la frase tú solita y toca su dibujo.',v:`<div class="eq lword" style="font-size:34px">${t}</div>`,
+      o:shuffle(s).map(x=>({label:`<span class="emo">${x[1]}</span>`,value:x[0]})),a:t,h:`Pone: <b>${t}</b> ${s[0][1]}`}},
+  l3Material(){const M=[['una cuchara','🥄','metal'],['una llave','🔑','metal'],['unas tijeras','✂️','metal'],['una silla','🪑','madera'],['un lápiz','✏️','madera'],
+      ['una gorra','🧢','tela'],['una camiseta','👕','tela'],['una caja','📦','cartón'],['un periódico','📰','papel'],['un cuaderno','📓','papel'],['una ventana','🪟','vidrio'],['un vaso','🥛','vidrio'],
+      ['un cubo','🪣','plástico'],['una botella de agua','🧴','plástico'],['una roca','🪨','piedra']];
+    const [n,e,m]=pick(M);const all=['metal','madera','tela','cartón','papel','vidrio','plástico','piedra'];const opts=shuffle([m,...shuffle(all.filter(x=>x!==m)).slice(0,2)]);
+    return{q:`¿De qué material está hecho?`,say:`Es ${n}. ¿De qué material está hecho?`,v:`<div class="big">${e}</div><div class="eq lword" style="font-size:26px">${n}</div>`,
+      o:opts.map(x=>({label:x,value:x})),a:m,h:`${n[0].toUpperCase()+n.slice(1)} es de <b>${m}</b>.`}},
+
   /* ---------- English: short questions; es = Spanish translation for the 🇪🇸 button.
      The word being practised stays in English inside es, so translating never gives the answer away. ---------- */
   colourName(){const {ans,set}=choose(V.colours);
@@ -1473,6 +1529,13 @@ const SUBJECTS=[
       {id:'silabas',nm:'Completa la sílaba',sb:'ma, pe, li, lo…',ico:'🧩',c:'#ffc83d',gens:['leCompletaSil']},
       {id:'leer',nm:'Leo palabras',sb:'mapa, lupa, paloma…',ico:'📖',c:'#34ad62',gens:['leLeePalabra','leEligePalabra']},
     ]},
+    {id:'l-u3',nm:'Unidad 3',sb:'S, T, D, N, F · un, una, unos, unas',worlds:[
+      {id:'letras3',nm:'S, T, D, N y F',sb:'¿Con qué letra empieza?',ico:'🔠',c:'#2f63d6',gens:['l3Primera','l3Primera','l3DondeSuena']},
+      {id:'silabas3',nm:'Sílabas nuevas',sb:'sa, te, di, no, fu… y as, en, is',ico:'🧩',c:'#ffc83d',gens:['l3Silaba','l3Silaba','l3Inversa','l3Sobra']},
+      {id:'articulos',nm:'Un, una, unos, unas',sb:'un delfín, unas medusas',ico:'🐬',c:'#34ad62',gens:['l3Articulo','l3Articulo','l3Frase']},
+      {id:'frases3',nm:'Leo frases',sb:'El pato aletea…',ico:'📖',c:'#ef6aa6',gens:['l3LeeFrase']},
+      {id:'materiales',nm:'¿De qué está hecho?',sb:'Madera, metal, tela, vidrio…',ico:'🪵',c:'#f08a3a',gens:['l3Material']},
+    ]},
   ]},
   {id:'ingles',nm:'English',ico:'🇬🇧',c:'#e8483a',lang:'en',sources:[['all','All'],['academia','Academy'],['cole','School']],temas:[
     {id:'ic-starter',src:'cole',nm:'Starter · Welcome',sb:'School · Open Up 1',worlds:[
@@ -1958,8 +2021,11 @@ const LE_WORDS=[['mapa','🗺️','el',['ma','pa']],['lupa','🔍','la',['lu','p
   ['mano','✋','la',['ma','no']],['pelota','⚽','la',['pe','lo','ta']],['amapola','🌺','la',['a','ma','po','la']],['perro','🐶','el',['pe','rro']],['pez','🐟','el',['pez']],['sol','☀️','el',['sol']],
   ['mariposa','🦋','la',['ma','ri','po','sa']],['tortuga','🐢','la',['tor','tu','ga']],['elefante','🐘','el',['e','le','fan','te']],['zapato','👟','el',['za','pa','to']],
   ['tomate','🍅','el',['to','ma','te']],['conejo','🐰','el',['co','ne','jo']],['caracol','🐌','el',['ca','ra','col']],['jirafa','🦒','la',['ji','ra','fa']],
-  ['pingüino','🐧','el',['pin','güi','no']],['galleta','🍪','la',['ga','lle','ta']],['helado','🍦','el',['he','la','do']],['paraguas','☂️','el',['pa','ra','guas']]];
-const LEVOC=LE_WORDS.map(([w,e,art,syl])=>({w,pic:e,art,syl,cat:'mpl'.includes(w[0])?w[0]:'x',s:`${art} ${w}`,ses:syl.join(' - ')}));
+  ['pingüino','🐧','el',['pin','güi','no']],['galleta','🍪','la',['ga','lle','ta']],['helado','🍦','el',['he','la','do']],['paraguas','☂️','el',['pa','ra','guas']],
+  /* Unidad 3: S, T, D, N, F */
+  ['sapo','🐸','el',['sa','po']],['seta','🍄','la',['se','ta']],['sofá','🛋️','el',['so','fá']],['tele','📺','la',['te','le']],['dado','🎲','el',['da','do']],['dedo','☝️','el',['de','do']],
+  ['nido','🪺','el',['ni','do']],['nube','☁️','la',['nu','be']],['nariz','👃','la',['na','riz']],['foca','🦭','la',['fo','ca']],['fuente','⛲','la',['fuen','te']],['fresa','🍓','la',['fre','sa']]];
+const LEVOC=LE_WORDS.map(([w,e,art,syl])=>({w,pic:e,art,syl,cat:'mplstdnf'.includes(w[0])?w[0]:'x',s:`${art} ${w}`,ses:syl.join(' - ')}));
 
 /* ---------- a "pack" = language + words + texts, so the same games work for English and Lengua ---------- */
 const PACKS={
@@ -1971,7 +2037,7 @@ const PACKS={
        popSay:w=>`Pop the ${w}!`,again:w=>'Listen: '+w,fish:'🎣 Fishing',fishQ:(c,es)=>[`Catch the <em>${c}</em>!`,`Pesca solo ${es}.`,`Catch the ${c.toLowerCase()}!`],
        wordIs:'The word is…',won:'You won the game! 🎮',another:'🎲 Another game',more:"Let's play again!"}},
   es:{lang:'es',voc:()=>LEVOC,label:'Lengua',
-    cats:{m:['M','las palabras que empiezan por M'],p:['P','las palabras que empiezan por P'],l:['L','las palabras que empiezan por L']},
+    cats:{m:['M','las palabras que empiezan por M'],p:['P','las palabras que empiezan por P'],l:['L','las palabras que empiezan por L'],s:['S','las palabras que empiezan por S'],t:['T','las palabras que empiezan por T'],d:['D','las palabras que empiezan por D'],n:['N','las palabras que empiezan por N'],f:['F','las palabras que empiezan por F']},
     abc:'abcdefgilmnoprstuz',good:()=>GOOD_ES,
     t:{hang:'🎈 Globos y letras',hangQ:['¡Adivina la palabra!',''],mem:'🃏 Parejas',memQ:['Busca las parejas',''],
        scr:'🔤 Ordena las letras',scrQ:['Ordena las letras',''],lis:'👂 Escucha y explota',lisQ:['Escucha y explota el globo',''],
