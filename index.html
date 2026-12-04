@@ -279,6 +279,7 @@ body.hasnav .wrap{padding-top:calc(76px + env(safe-area-inset-top,0px))}
 .precent small{display:block;color:var(--muted);font-size:12px}.precent .emo{font-size:24px}.precent .sw{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle;border:2px solid var(--ink)}
 .pempty,.pnote{color:var(--muted)}
 .story{width:100%;text-align:left;font:500 clamp(18px,4.4vw,21px)/1.6 var(--body);background:#fffbea;border:2.5px dashed #e0b84a;border-radius:16px;padding:12px 16px;margin-bottom:4px}
+.chipw{display:inline-block;padding:4px 10px;border:2px solid var(--ink);border-radius:10px;background:#fff;font:600 20px var(--body)}
 .story p{margin:0}.story .story-t{font:700 20px var(--display);margin-bottom:6px;color:var(--blue)}
 .opt{text-wrap:balance}
 .toyv{position:relative;display:inline-block;font-size:64px;line-height:1}
@@ -1571,11 +1572,134 @@ const LBANK={
        ['¿Qué necesitan los ordenadores para hacer tareas?','💻','instrucciones claras',['agua','comida']]],
   n6Como:[['¿Cómo es el vidrio?','🫙','frágil',['flexible','blando']],['¿Cómo es la goma elástica?','➰','flexible',['frágil','rígida']],['¿Cómo es la piedra?','🪨','dura',['blanda','flexible']],['¿Cómo es el algodón?','☁️','blando',['duro','frágil']],['¿Cómo es el metal de la cazuela?','🍳','resistente',['frágil','blando']]],
 };
+Object.assign(LBANK,{l6Nombre:[['Bárbara',['bárbara','Bárvara']],['Guillermo',['guillermo','Guiyermo']],['Íñigo',['íñigo','Íngo']],['Anaya',['anaya','Analla']],['Víctor',['víctor','Bíctor']],['Kevin',['kevin','Quevin']],['Wendy',['wendy','Guendy']]]
+       .map(([ok,no])=>['¿Cuál está bien escrito?','🧑','',ok,no,`Los nombres de persona empiezan con <b>mayúscula</b>: ${ok}.`]),
+  l6Sale:[['¿Dónde suena la X como «ks»?','🎷','saxofón',['xilófono']],['¿Dónde suena la X como «ks»?','🥊','boxeo',['xilófono']],['¿Dónde suena la X como «s»?','🎹','xilófono',['taxi']],['¿Dónde suena la X como «ks»?','🚕','taxi',['xilófono']]]
+       .map(([q,e,ok,no])=>[q,e,'',ok,no,ok==='xilófono'?'Al principio de la palabra, la X suena como <b>S</b>: xilófono.':`Entre vocales o al final, la X suena <b>ks</b>: ${ok}.`]),
+  l9U:[['¿En qué palabra suena la U?','🐧','pingüino',['guitarra','juguete']],['¿En qué palabra suena la U?','☂️','paragüero',['guisantes','hamburguesa']],['¿En qué palabra suena la U?','🚰','desagüe',['manguera','guiso']],['¿En qué palabra NO suena la U?','🎸','guitarra',['pingüino','cigüeña']]]
+       .map(([q,e,ok,no])=>[q,e,'',ok,no,ok==='guitarra'?'En <b>gui</b>tarra la u no suena. Cuando suena se pone diéresis: güi.':`Suena la U: por eso lleva diéresis (ü): <b>${ok}</b>.`])});
+Object.assign(LBANK,{
+  s3Semaforo:[['¿Para quién es el semáforo con un muñequito?','🚶','para los peatones',['para los coches','para los aviones']],['¿Para quién es el semáforo de tres luces redondas?','🚦','para los coches',['para los peatones','para los barcos']],
+       ['El muñequito está en rojo. ¿Qué hacemos?','🧍','esperar en la acera',['cruzar corriendo','sentarnos en la calzada']],['El muñequito está en verde. ¿Qué hacemos?','🚶','cruzar por el paso de peatones',['quedarnos quietos siempre','cruzar por donde queramos']],
+       ['¿Qué es una plaza?','⛲','un lugar abierto donde se juntan las calles',['una calle muy estrecha','una tienda']],['¿Qué es una avenida?','🛣️','una calle muy ancha',['una calle muy estrecha','un parque pequeño']],
+       ['¿Qué norma hay que respetar en la calle?','🦺','cruzar por el paso de peatones',['jugar en la calzada','tirar papeles al suelo']],['¿Qué norma hay que respetar en la calle?','🗑️','tirar los papeles a la papelera',['correr por la calzada','pisar las flores del parque']]],
+  s3Senal2:[['¿Qué nos dice esta señal?','🚫🌱','prohibido pisar el césped',['puedes pisar el césped','aquí hay una tienda']],['¿Qué hay aquí?','🚌','una parada de autobús',['un aeropuerto','un carril bici']],
+       ['¿Qué hay aquí?','🚲🚶','un camino para bicis y peatones',['una autopista','un puerto']],['¿Qué hay aquí?','🏘️','una zona donde viven personas: ¡ve despacio!',['una carrera de coches','una playa']]],
+  s4Mas:[['¿Cómo son los pueblos de montaña?','🏔️','pequeños',['grandes']],['¿Cómo son los pueblos de llanura?','🌾','grandes',['pequeños']],
+       ['¿Es verdad? «El agua del mar es la más abundante del planeta»','🌊','sí, es verdad',['no, es mentira']],['¿Es verdad? «El agua del mar es salada»','🧂','sí, es verdad',['no, es mentira']],
+       ['¿Es verdad? «En el mar no hay animales»','🐟','no, es mentira',['sí, es verdad']],['¿En qué paisaje hay un faro?','🗼','en la costa',['en la montaña','en la llanura']],
+       ['¿En qué paisaje hay valles?','🏞️','en la montaña',['en la costa','en la llanura']],['¿En qué paisaje hay muchos cultivos?','🌾','en la llanura',['en la costa','en la montaña']],
+       ['¿Qué estación es? Hace frío y nieva.','⛄','invierno',['verano','primavera']],['¿Qué estación es? Hay amapolas y flores.','🌺','primavera',['invierno','otoño']],['¿Qué estación es? Vamos a la playa.','🏖️','verano',['invierno','otoño']]],
+  s5Mas:[['¿Qué transporta un camión?','🚚','mercancías: cosas',['solo personas','nada']],['¿Qué es un transporte de mercancías?','📦','el que lleva cosas',['el que lleva solo personas','el que no se mueve']],
+       ['¿Dónde paran los coches para ir por la ciudad?','🛣️','en la carretera y las calles',['en el puerto','en el aeropuerto']],['¿Qué construcción es para los barcos?','⚓','el puerto',['la carretera','las vías']],
+       ['¿Qué construcción es para los trenes?','🛤️','las vías',['el puerto','el aeropuerto']],['¿Qué construcción es para los aviones?','🛬','el aeropuerto',['el puerto','la carretera']],
+       ['¿Qué tiene de especial el autobús anfibio?','🚌🌊','va por tierra y por agua',['vuela','va bajo tierra']],['¿Qué es un medio de transporte de pasajeros?','👨‍👩‍👧','el que lleva personas',['el que solo lleva cajas','el que no tiene ruedas']]],
+  s6Mas:[['¿Este juguete es de antes o de ahora?','🪀','de antes',['de ahora']],['¿Qué juguete es de antes?','🔵','las canicas',['la videoconsola','la tableta']],['¿Qué juguete es de ahora?','🎮','la videoconsola',['la peonza','las canicas']],
+       ['¿Qué objeto es más antiguo?','📻','la radio vieja',['el reloj inteligente','la tableta']],['¿Qué objeto es más moderno?','⌚','el reloj inteligente',['el teléfono de rueda','la radio vieja']],
+       ['¿Qué edificio se construyó para defenderse?','🏰','el castillo',['el teatro','el colegio']],['¿Qué edificio se construyó para ver obras?','🎭','el teatro',['la muralla','la catedral']],['¿Qué edificio es para rezar?','⛪','la catedral',['el teatro','la muralla']],
+       ['¿Con qué se construían los edificios antiguos?','🧱','con piedra',['con plástico','con cristal de colores']],['El sol sale y desayunas. ¿Qué momento es?','🌅','la mañana',['la noche','la tarde']],
+       ['La luna brilla y te vas a dormir. ¿Qué momento es?','🌙','la noche',['la mañana','el mediodía']],['¿Cómo serán las cosas en el futuro?','🚀','no lo sabemos: pasará después',['ya han pasado','las vemos ahora']]],
+  n3Mas:[['¿Qué va primero cuando crece una planta?','🌰','la semilla',['las flores','los frutos']],['¿Qué sale después de la semilla?','🌱','un brote pequeño',['los frutos','una flor grande']],
+       ['¿Qué aparece antes que el fruto?','🌸','la flor',['la semilla vieja','la raíz nueva']],['¿Qué semillas se pueden plantar en un vasito?','🫘','lentejas, judías o garbanzos',['piedras','arena']],
+       ['¿Qué necesita una semilla para crecer?','💧','agua, aire, luz y tierra',['oscuridad total','solo sal']],['¿Qué ha pasado en un lugar muy seco sin agua?','🏜️','las plantas se han secado',['han crecido más','han dado frutos']]],
+  n4Mas:[['¿Qué parte tiene el pez para nadar?','🐟','aletas',['alas','hocico']],['¿Qué parte tiene la gaviota para volar?','🕊️','alas',['aletas','escamas']],['¿Dónde vive el caballito de mar?','🌊','en el agua',['en la tierra']],
+       ['¿Dónde vive el lobo?','🐺','en la tierra',['en el agua']],['¿Dónde vive la medusa?','🪼','en el agua',['en la tierra']],['¿Dónde vive la lagartija?','🦎','en la tierra',['en el agua']],
+       ['El águila come conejos. ¿Qué animal es?','🦅','carnívoro',['herbívoro','omnívoro']],['¿En qué se parecen la tortuga y el cerdo?','🐢🐷','tienen cuatro patas',['tienen plumas','tienen aletas']],
+       ['¿Qué daña los bosques?','🔥','los incendios',['plantar árboles','pasear sin hacer ruido']],['¿Qué daña los bosques?','🪓','talar muchos árboles',['cuidar las plantas','recoger la basura']],
+       ['¿Quién ayuda a los bosques?','🧑‍🌾','el guardabosques que planta árboles',['quien tira basura','quien hace fuego']],['¿Cómo crecen los árboles?','🌳','muy despacio',['en un día','en una hora']]],
+  n5Mas:[['¿Qué animal es doméstico?','🐐','la cabra',['el tigre','el pingüino']],['¿Qué animal NO es doméstico?','🐅','el tigre',['el gallo','el burro']],['¿Dónde vive un animal de compañía?','🐈','en nuestra casa',['en la selva','en el mar']],
+       ['¿Dónde viven los animales de granja?','🐖','en la granja',['en el salón','en el mar']],['¿De dónde sale la cera?','🐝','de las abejas',['de las ovejas','de los árboles']],['¿De dónde sale la lana?','🐑','de las ovejas',['de las abejas','del algodón']],
+       ['¿De dónde sale el algodón?','🌿','de una planta',['de un animal','de una roca']],['¿Qué podemos reutilizar?','🍾','una botella de plástico para hacer una maceta',['un plátano podrido','un papel sucio de comida']],
+       ['¿Qué hace un perro guía?','🦮','acompaña a quien no ve bien para que no tropiece',['cuida ovejas','guarda la casa ladrando']],['¿Qué significa «guiar»?','🧭','indicar a alguien por dónde ir',['tapar los ojos a alguien','correr muy rápido']]],
+  n6Mas:[['¿Para qué sirve el ratón del ordenador?','🖱️','para mover la flecha y elegir',['para escribir letras','para oír música']],['¿Para qué sirve el teclado?','⌨️','para escribir',['para ver','para cocinar']],
+       ['¿Qué necesita un ordenador para hacer una tarea?','💻','instrucciones claras, paso a paso',['agua','que le grites']],['Para lavarte los dientes, ¿qué haces primero?','🪥','coger el cepillo de dientes',['enjuagarte la boca','cepillarte los dientes']],
+       ['Para lavarte los dientes, ¿qué haces al final?','💧','enjuagarte la boca',['ponerte pasta','coger el cepillo']],['¿Qué material está en las tijeras, el clip y el ordenador?','🔩','metal',['madera','vidrio']],
+       ['¿Qué objeto es flexible?','➰','la goma elástica',['la cazuela','la piedra']],['¿Cómo es el traje de los astronautas?','🧑‍🚀','resistente y flexible',['frágil y blando','de papel']]],
+});
 /* the Sociales/Naturales items above are written [q, pic, answer, wrongs]: normalise them */
 for(const k in LBANK)if(/^[sn][3-6]/.test(k))LBANK[k]=LBANK[k].map(([q,e,ok,no])=>[q,e,'',ok,no,`<b>${ok[0].toUpperCase()+ok.slice(1)}</b>.`]);
 for(const k in LBANK)G[k]=()=>{const [q,e,shown,ok,no,h]=pick(LBANK[k]);const wrong=shuffle(no).slice(0,2);const opts=[ok,...wrong];
   return{q,say:q.replace(/<[^>]+>/g,''),v:(e?`<div class="big">${e}</div>`:'')+(shown?`<div class="eq lword">${shown}</div>`:''),
-    o:shuffle(opts).map(x=>({label:x.length<=5?`<span class="num">${x}</span>`:x,value:x})),a:ok,h,wide:opts.some(x=>x.length>16)}};
+    o:shuffle(opts).map(x=>({label:x.length<=5&&!/[a-záéíóúñ]{3}/i.test(x)?`<span class="num">${x}</span>`:x,value:x})),a:ok,h,wide:opts.some(x=>x.length>16)}};
+/* ---------- Lengua · lecturas of each unit (retold in our own words). u = the unit they belong to:
+   they show in the unit's «Leo y comprendo» game and in the Lectura mode once that unit is unlocked ---------- */
+const LSTORIES=[
+ {u:'l-u3',t:'El cofre del tesoro',e:'💰',x:'La sirena Sofía encontró un cofre bajo el mar. Dentro había unos diamantes, unas monedas, unos pendientes y una diadema. Sofía se puso la diadema y saltó muy alto de alegría.',
+  q:[['¿Quién encontró el cofre?','La sirena Sofía',['Un pirata','Un delfín']],['¿Dónde estaba el cofre?','Bajo el mar',['En una isla','En un barco']],['¿Qué se puso Sofía?','La diadema',['Los pendientes','Una espada']]]},
+ {u:'l-u3',t:'Talía, la atleta',e:'🏃‍♀️',x:'Talía es atleta. Corre muy deprisa por la pista. Sale, salta, salta… ¡y pasa la meta! Todos aplauden: ha ganado la carrera.',
+  q:[['¿Qué es Talía?','Atleta',['Pirata','Cocinera']],['¿Qué hace Talía al final?','Pasa la meta',['Se cae','Se para a descansar']]]},
+ {u:'l-u4',t:'La nota de Isis',e:'📜',x:'Isis, la capitana pirata, escribe una nota a su amiga Sofía. La nota dice: «Sofía, reúnete conmigo en el mar Misterioso». Isis quiere limpiar el mar con ella. Al final, firma con su nombre.',
+  q:[['¿Quién escribe la nota?','Isis',['Sofía','Quintín']],['¿A quién le escribe?','A Sofía',['A Quintín','A su mamá']],['¿Para qué quiere Isis ver a Sofía?','Para limpiar el mar',['Para pescar','Para buscar un tesoro']]]},
+ {u:'l-u4',t:'El puerto de los esqueletos',e:'💀',x:'Los piratas llegan a un puerto muy oscuro. Hay un faro, barcos rotos y muchas cadenas. Quintín tiene mucho miedo. Isis le pregunta: «¿Cómo estás, Quintín?». Y él contesta: «Estoy mal. ¡Me pesan las cadenas!».',
+  q:[['¿Cómo es el puerto?','Muy oscuro',['Muy limpio','Muy alegre']],['¿Cómo se siente Quintín?','Asustado',['Contento','Tranquilo']],['¿Qué le pesa a Quintín?','Las cadenas',['La mochila','El sombrero']]]},
+ {u:'l-u4',t:'Una nana',e:'🌙',x:'Arrorró, arrorró, lunita lunera. Arrorró, arrorró, tu cuna te espera. Las nanas son canciones suaves que se cantan para dormir a los bebés.',
+  q:[['¿Para qué se canta una nana?','Para dormir a los bebés',['Para bailar','Para despertarse']],['¿Qué palabra rima con «lunera»?','Espera',['Tesoro','Duerme']]]},
+ {u:'l-u5',t:'El menú de los piratas',e:'🍽️',x:'Hoy los piratas tienen un menú muy rico. De primero, ensalada verde con tomate. De segundo, albóndigas con zanahorias. Y de postre, compota de ciruelas. ¡Al loro le encanta el postre!',
+  q:[['¿Qué comen de primero?','Ensalada verde con tomate',['Albóndigas','Compota']],['¿Qué llevan las albóndigas?','Zanahorias',['Patatas','Queso']],['¿Qué hay de postre?','Compota de ciruelas',['Helado','Tarta']]]},
+ {u:'l-u5',t:'Nos gusta la naturaleza',e:'🌳',x:'Cuando vamos al campo cuidamos la naturaleza. No hacemos fuego. No molestamos a los animales. No dañamos los árboles. Y no cogemos setas, porque algunas son venenosas.',
+  q:[['¿Qué NO hacemos en el campo?','Hacer fuego',['Pasear','Mirar los pájaros']],['¿Por qué no cogemos setas?','Porque algunas son venenosas',['Porque pesan mucho','Porque son de plástico']]]},
+ {u:'l-u5',t:'En el patio',e:'🪀',x:'Pelayo baila el yoyó en el patio. Yago ensaya una canción. Yuri está leyendo un libro y Amaya, que quiere ser payasa, hace reír a todos.',
+  q:[['¿Quién baila el yoyó?','Pelayo',['Yago','Yuri']],['¿Qué hace Yuri?','Está leyendo',['Canta','Juega al fútbol']],['¿Qué quiere ser Amaya?','Payasa',['Pirata','Maestra']]]},
+ {u:'l-u6',t:'Dos peces',e:'🐠',x:'El pez Glub es chiquitito y tiene una cola muy extraña. El pez Winky es gigante y tiene manchas de color rojo. Son muy amigos y nadan juntos por el mar.',
+  q:[['¿Cómo es Glub?','Chiquitito',['Gigante','Muy gordo']],['¿De qué color son las manchas de Winky?','Rojas',['Azules','Verdes']],['¿Quién es gigante?','Winky',['Glub','Los dos']]]},
+ {u:'l-u6',t:'La científica',e:'🔬',x:'La científica observa los microbios con un microscopio. Los microbios son tan pequeños que no se ven a simple vista. ¡Con el microscopio descubre cosas increíbles!',
+  q:[['¿Qué aparato usa la científica?','Un microscopio',['Un microondas','Un micrófono']],['¿Qué observa?','Microbios',['Estrellas','Pájaros']]]},
+ {u:'l-u6',t:'Wendy y Kevin',e:'🥋',x:'Wendy es karateca y entrena con su kimono blanco. Kevin hace waterpolo en la piscina. Karen ha viajado a Hawái y les ha traído un collar de flores a cada uno.',
+  q:[['¿Qué deporte hace Wendy?','Kárate',['Waterpolo','Tenis']],['¿Dónde juega Kevin?','En la piscina',['En el parque','En el gimnasio']],['¿Adónde ha viajado Karen?','A Hawái',['A París','A la playa del pueblo']]]},
+ {u:'l-u7',t:'La cigarra y la hormiga',e:'🦗',x:'En verano, la cigarra cantaba y tocaba la guitarra todo el día. La hormiga, en cambio, trabajaba sin parar y guardaba comida. Llegó el invierno y la cigarra no tenía nada que comer, así que fue a casa de la hormiga. La hormiga se enfadó porque había sido muy vaga, pero sintió lástima y la invitó a pasar el invierno con ella. ¡Se hicieron muy amigas!',
+  q:[['¿Qué hacía la cigarra en verano?','Cantar y tocar la guitarra',['Trabajar','Dormir']],['¿Qué hacía la hormiga?','Guardaba comida',['Tocaba la guitarra','Se iba de viaje']],['¿Por qué fue la cigarra a casa de la hormiga?','Porque no tenía comida',['Porque quería bailar','Porque estaba aburrida']],['¿Cómo acaba el cuento?','Se hacen muy amigas',['Se enfadan para siempre','La cigarra se va']]]},
+ {u:'l-u7',t:'Cartel: Cuentacuentos',e:'📢',x:'CUENTACUENTOS: «La cigarra y la hormiga». Para niñas y niños de 5 a 10 años. Sábado, 25 de abril. De 10 a 12 de la mañana. En el quiosco del parque. Precio: 1 euro.',
+  q:[['¿Qué día es el cuentacuentos?','El sábado 25 de abril',['El lunes 5 de mayo','El domingo 12 de abril']],['¿Dónde es?','En el quiosco del parque',['En el colegio','En la biblioteca']],['¿Cuánto cuesta?','1 euro',['10 euros','Es gratis']],['¿Puede ir una niña de 7 años?','Sí',['No','Solo con 12 años']]]},
+ {u:'l-u7',t:'Las cigarras',e:'🌳',x:'Las cigarras son insectos que viven en los árboles. En verano cantan muchísimo, sobre todo cuando hace calor. Es más fácil oírlas que verlas, porque son del mismo color que las ramas.',
+  q:[['¿Dónde viven las cigarras?','En los árboles',['En el agua','Bajo tierra']],['¿Con qué sentido las notas mejor?','Con el oído',['Con el gusto','Con el olfato']],['¿Por qué cuesta verlas?','Son del color de las ramas',['Son invisibles','Solo salen de noche']]]},
+ {u:'l-u8',t:'El libro de la selva',e:'🐯',x:'Un día, la pantera Baguira escuchó un llanto y vio una canastilla en el agua. ¡Dentro había un bebé! Lo llevó con los lobos, que lo llamaron Mowgli. El oso Balú fue su maestro. Pero el tigre Sir Kan odiaba a los humanos, y por eso los lobos decidieron llevar a Mowgli con las personas.',
+  q:[['¿Dónde estaba el bebé?','En una canastilla en el agua',['En una cueva','Encima de un árbol']],['¿Quién fue el maestro de Mowgli?','Balú',['Sir Kan','Baguira']],['¿Por qué tenía que irse Mowgli?','Porque Sir Kan odiaba a los humanos',['Porque se aburría','Porque llovía mucho']]]},
+ {u:'l-u8',t:'La selva en peligro',e:'🦜',x:'Las selvas son bosques inmensos. Allí viven la mitad de los animales y de las plantas de la Tierra. A veces, las personas cortan los árboles para obtener madera o para cultivar. Sin árboles, animales como el guacamayo o el jaguar se quedan sin refugio y sin comida, y pueden desaparecer.',
+  q:[['¿Para qué cortan los árboles?','Para obtener madera o cultivar',['Para jugar','Para hacer música']],['¿Qué animales están en peligro?','El guacamayo y el jaguar',['El perro y el gato','La vaca y la oveja']],['¿Qué les dan los árboles a los animales?','Refugio y alimento',['Juguetes','Ropa']]]},
+ {u:'l-u8',t:'Las leyes de la selva',e:'📜',x:'1. Cuidar la naturaleza. 2. Ser generosos con los demás. 3. Proteger a la familia. 4. No engañar a los amigos. 5. No confiar en desconocidos.',
+  q:[['¿Cuántas leyes hay?','5',['3','10']],['¿Qué dice la ley número 3?','Proteger a la familia',['Cuidar la naturaleza','Ser generosos']],['¿En quién NO hay que confiar?','En los desconocidos',['En la familia','En los amigos']]]},
+ {u:'l-u9',t:'El patinete de Daniela',e:'🛴',x:'Daniela enseña a Elena y a Jorge su patinete nuevo. Lo ha fabricado con su vecino, el señor Gaspar. Buscaron en la calle cosas que la gente ya no quería: madera, ruedas, cables y tornillos. Después, en el taller, cortaron y unieron las piezas. ¡Al final lo pintaron y lo decoraron con pegatinas!',
+  q:[['¿Quién ayudó a Daniela?','El señor Gaspar',['Su abuela','Jorge']],['¿Dónde buscaron los materiales?','En la calle',['En una tienda','En el colegio']],['¿Con qué decoraron el patinete?','Con pegatinas',['Con cintas','Con papel de forrar']]]},
+ {u:'l-u9',t:'El diario de Daniela',e:'📔',x:'5 de mayo. ¡Hoy ha sido un día estupendo! A mediodía hemos terminado el patinete. Mis padres le han dado las gracias al señor Gaspar por ayudarme. Por la tarde he ido al parque con Jorge y Elena. ¡Lo hemos pasado muy bien!',
+  q:[['¿Cuándo escribió Daniela su diario?','El 5 de mayo',['El 25 de abril','El 1 de enero']],['¿Qué pasó primero?','Terminaron el patinete',['Fue al parque','Se fue a dormir']],['¿Con quién fue al parque?','Con Jorge y Elena',['Con el señor Gaspar','Sola']]]},
+ {u:'l-u9',t:'Un anuncio',e:'🥛',x:'«Si quieres crecer tanto como un pino… ¡bebe leche Molino! La leche de los que quieren crecer sanos».',
+  q:[['¿Qué producto se anuncia?','Leche',['Plantas','Ropa']],['¿Cuál es la marca?','Molino',['Pino','Sanos']],['¿Crecerás como un pino de verdad?','No, los anuncios exageran',['Sí, seguro','Solo si bebes mucha']]]},
+];
+const LFRASES={
+ 'l-u4':[['Hay hielo en la limonada.','🍋'],['Hay moho en el pan.','🍞'],['Terri es muy rápido.','🐕'],['Esta puerta es de madera.','🚪'],['Olga toca la guitarra.','🎸'],['Ahí hay un hipopótamo.','🦛'],['A Águeda le han regalado unas gafas.','👓'],['Esta rana es lila.','🐸']],
+ 'l-u5':[['Pelayo baila el yoyó.','🪀'],['Yuri está leyendo.','📖'],['Amaya quiere ser payasa.','🤡'],['Dos pollitos amarillos.','🐥'],['Es la agenda del colegio.','📒'],['Me gusta la naturaleza.','🌳'],['La llave está en la puerta.','🔑']],
+ 'l-u6':[['La cabra Berta tiene hambre.','🐐'],['Cristina recicla el plástico.','♻️'],['En el frasco hay flores de papel.','💐'],['Pedro está en el comedor.','🍽️'],['Máximo va de excursión.','🎒'],['El dragón es veloz.','🐉'],['Karen ha viajado a Hawái.','🌺'],['Cruz toca el clarinete.','🎶']],
+ 'l-u7':[['La hormiga está atareada.','🐜'],['La cigarra está relajada.','🦗'],['El ciempiés calza cien zapatos.','🐛'],['El vaso está lleno.','🥛'],['La cigarra toma un tazón de cereales.','🥣'],['Todos cantan y bailan.','💃'],['El muñeco está roto.','🧸']],
+ 'l-u8':[['El maestro enseña.','🧑‍🏫'],['Luis escribe en la pizarra.','✍️'],['Toni y Pepa se divierten.','🤸'],['Mowgli pudo escapar.','🏃'],['El taxista conduce.','🚕'],['La pantera es negra.','🐈‍⬛'],['El oso come miel.','🐻']],
+ 'l-u9':[['Son Antón y su nieta.','👴'],['Pinta mi nido.','🪺'],['Daniela tiene un patinete.','🛴'],['El mago tiene una varita.','🪄'],['Separamos la basura.','♻️'],['Hola, Daniela.','👋'],['Me gusta mi guitarra.','🎸']],
+};
+const LORDEN={'l-u5':['No se debe pisar la hierba.','No se debe tirar basura.'],'l-u7':['La habitación está muy ordenada.','La hormiga trabaja mucho.'],'l-u8':['Luis escribe en la pizarra.','Toni y Pepa se divierten.'],'l-u9':['Gaspar ayuda a Daniela.','Daniela pinta su patinete.'],'l-u6':['El dragón es muy veloz.','Pata Palo da las gracias.'],'l-u4':['Isis escribe una nota a Sofía.','Quintín tiene miedo en el puerto.']};
+const NAMES_=/^(Sofía|Isis|Quintín|Luis|Toni|Pepa|Gaspar|Daniela|Pata|Palo)$/;
+function lStoryQ(st,i){const box=`<div class="story"><p class="story-t">${st.e} ${st.t}</p><p>${st.x}</p></div>`;const [qq,ok,bad]=st.q[i];
+  return{q:qq,say:qq,v:box,o:shuffle([[ok,'ok'],...bad.map((b,k)=>[b,'x'+k])]).map(x=>({label:x[0],value:x[1]})),a:'ok',wide:true,h:`Vuelve a leer. La respuesta es: <b>${ok}</b>.`}}
+function lOrder(s){const words=s.replace('.','').split(' ');const fix=a=>{const t=a.join(' ');return t[0].toUpperCase()+t.slice(1)+'.'};const wrong=new Set();let g=0;
+  const BAD_END=/^(la|el|los|las|una|un|en|y|a|de|muy|se|su|es|está|tiene|escribe|pisar|tirar|ayuda|pinta|trabaja|da)$/;
+  while(wrong.size<2&&g++<300){const ws=shuffle(words.map(w=>NAMES_.test(w)?w:w.toLowerCase()));const m=fix(ws);if(m!==s&&BAD_END.test(ws[ws.length-1]))wrong.add(m)}
+  return{q:'¿Qué oración está bien ordenada?',say:'Lee las oraciones. ¿Cuál está bien ordenada?',v:`<div class="row" style="flex-wrap:wrap;gap:6px">${shuffle(words.map(w=>NAMES_.test(w)?w:w.toLowerCase())).map(w=>`<span class="chipw">${w}</span>`).join('')}</div>`,
+    o:shuffle([[s,'ok'],...[...wrong].map((b,k)=>[b,'x'+k])]).map(x=>({label:x[0],value:x[1]})),a:'ok',wide:true,h:`Bien ordenada: <b>${s}</b> (mayúscula al principio y punto al final).`}}
+const LSTORIES2=[
+ {u:'s-u5',t:'El autobús',e:'🚌',x:'El autobús es un transporte público: en él puede viajar cualquier persona. En el autobús hay que respetar unas normas: hay que pagar el billete, está prohibido ocupar varios asientos y hay que dejar el asiento a las personas mayores, a las embarazadas y a quien lo necesite.',
+  q:[['¿Por qué el autobús es un transporte público?','Porque puede viajar cualquier persona',['Porque es de una familia','Porque no tiene conductor']],['¿Qué hay que pagar?','El billete',['La gasolina','Los asientos']],['¿A quién hay que dejar el asiento?','A mayores y embarazadas',['A nadie','Al conductor']]]},
+ {u:'n-u4',t:'El zorro y la sopa',e:'🦊',x:'El zorro quiso gastar una broma a la cigüeña. La invitó a cenar sopa y se la sirvió en un plato tan llano que la cigüeña no pudo comer nada. Al día siguiente, la cigüeña invitó al zorro a comer sopa. Se la sirvió en un jarrón alto y el zorro no pudo probar ni una gotita. Y así fue como la cigüeña le dio una lección al zorro.',
+  q:[['¿Quiénes son los protagonistas?','El zorro y la cigüeña',['El lobo y la oveja','El oso y el pato']],['¿Dónde sirvió el zorro la sopa?','En un plato llano',['En un jarrón','En un vaso']],['¿Por qué no pudo comer el zorro?','La sopa estaba en un jarrón alto',['No le gustaba la sopa','Estaba muy caliente']],['¿Este cuento es real?','No, es una historia inventada',['Sí, pasó de verdad']]]},
+ {u:'n-u5',t:'Los perros guía',e:'🦮',x:'Un perro guía ayuda a las personas que no ven bien. Camina a su lado para que no tropiecen ni se pierdan. Son animales muy listos: esquivan los obstáculos del suelo y les ayudan a encontrar escaleras y puertas, ¡o incluso a subir al autobús!',
+  q:[['¿A quién ayuda un perro guía?','A las personas que no ven bien',['A los bomberos','A los pájaros']],['¿Qué hace el perro guía?','Camina a su lado para que no tropiecen',['Ladra a todos','Corre delante muy rápido']],['¿Qué puede ser un obstáculo?','Un agujero en el suelo',['Una nube','La luna']]]},
+ {u:'n-u6',t:'El traje de los astronautas',e:'🧑‍🚀',x:'Los astronautas usan trajes muy resistentes y seguros. Están hechos con plásticos flexibles y telas duras. Estos trajes los protegen del frío, del calor y de los golpes. Sin ellos, no podrían salir al espacio.',
+  q:[['¿Cómo son los trajes de los astronautas?','Resistentes y seguros',['Frágiles','De papel']],['¿De qué los protegen?','Del frío, del calor y de los golpes',['Del hambre','Del aburrimiento']],['¿Podrían salir al espacio sin traje?','No',['Sí, sin problema']]]},
+];
+LSTORIES.push(...LSTORIES2);
+G.sRead5=()=>{const st=LSTORIES.find(s=>s.u==='s-u5');return lStoryQ(st,R(0,st.q.length-1))};
+['n-u4','n-u5','n-u6'].forEach(u=>{G['nRead'+u.slice(-1)]=()=>{const st=LSTORIES.find(s=>s.u===u);return lStoryQ(st,R(0,st.q.length-1))}});
+['l-u3','l-u4','l-u5','l-u6','l-u7','l-u8','l-u9'].forEach(u=>{const n=u.slice(-1);
+  G['lRead'+n]=()=>{const st=pick(LSTORIES.filter(s=>s.u===u));return lStoryQ(st,R(0,st.q.length-1))};
+  if(LFRASES[u])G['lFrase'+n]=()=>{const s=shuffle(LFRASES[u]).slice(0,3);const [t,e]=s[0];
+    return{q:'Lee la frase y toca su dibujo',say:'Lee la frase tú solita y toca su dibujo.',v:`<div class="eq lword" style="font-size:32px">${t}</div>`,o:shuffle(s).map(x=>({label:`<span class="emo">${x[1]}</span>`,value:x[0]})),a:t,h:`Pone: <b>${t}</b> ${e}`}};
+  if(LORDEN[u])G['lOrden'+n]=()=>lOrder(pick(LORDEN[u]));});
 
 /* ================= MATEMÁTICAS · Unidad 1 · Los números hasta el 10 ================= */
 const NUMW=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'];
@@ -2001,6 +2125,7 @@ const SUBJECTS=[
       {id:'articulos',nm:'Un, una, unos, unas',sb:'un delfín, unas medusas',ico:'🐬',c:'#34ad62',gens:['l3Articulo','l3Articulo','l3Frase']},
       {id:'frases3',nm:'Leo frases',sb:'El pato aletea…',ico:'📖',c:'#ef6aa6',gens:['l3LeeFrase']},
       {id:'materiales',nm:'¿De qué está hecho?',sb:'Madera, metal, tela, vidrio…',ico:'🪵',c:'#f08a3a',gens:['l3Material']},
+      {id:'leo3',nm:'Leo y comprendo',sb:'Lecturas de la unidad',ico:'📚',c:'#7a5cf0',gens:['lRead3','lRead3']},
     ]},
     {id:'l-u4',lock:true,nm:'Unidad 4',sb:'R, C y QU, H, G · emociones',worlds:[
       {id:'erre',nm:'R fuerte y R suave',sb:'ratón, pera · ¿r o rr?',ico:'🦜',c:'#e8483a',gens:['l4R','l4RR']},
@@ -2009,6 +2134,7 @@ const SUBJECTS=[
       {id:'ge',nm:'GA, GUE, GUI, GÜI',sb:'gato, juguete, pingüino',ico:'🐧',c:'#2f63d6',gens:['l4G']},
       {id:'emociones',nm:'¿Cómo te sientes?',sb:'Asustado, enfadado, tranquilo…',ico:'😨',c:'#ef6aa6',gens:['l4Emo']},
       {id:'rimas',nm:'Palabras que riman',sb:'luna y cuna',ico:'🎶',c:'#34ad62',gens:['l4Rima']},
+      {id:'leo4',nm:'Leo y comprendo',sb:'Lecturas de la unidad',ico:'📚',c:'#7a5cf0',gens:['lRead4','lRead4','lFrase4','lOrden4']},
     ]},
     {id:'l-u5',lock:true,nm:'Unidad 5',sb:'B, Z, GE y GI, Y, LL · comida',worlds:[
       {id:'zeta',nm:'ZA, ZO, ZU, CE, CI',sb:'zapato, cebra, cisne',ico:'🦓',c:'#ffc83d',gens:['l5Z']},
@@ -2016,32 +2142,37 @@ const SUBJECTS=[
       {id:'yll',nm:'Y o LL',sb:'yate, payaso, llave, silla',ico:'🔑',c:'#7a5cf0',gens:['l5YLL']},
       {id:'jota',nm:'GE, GI, JE, JI',sb:'gigante, tijeras, jirafa',ico:'🦒',c:'#e8483a',gens:['l5J']},
       {id:'comida',nm:'Mi comida favorita',sb:'Carne, verdura, pescado…',ico:'🍚',c:'#34ad62',gens:['l5Comida']},
+      {id:'leo5',nm:'Leo y comprendo',sb:'Lecturas de la unidad',ico:'📚',c:'#7a5cf0',gens:['lRead5','lRead5','lFrase5','lOrden5']},
     ]},
     {id:'l-u6',lock:true,nm:'Unidad 6',sb:'X, K, W · br, cr, fl, dr… · ¿cómo son?',worlds:[
       {id:'grupos',nm:'BR, CR, FL, DR…',sb:'brazo, fresa, dragón, globo',ico:'🐉',c:'#e8483a',gens:['l6Grupo','l6Grupo']},
-      {id:'xkw',nm:'X, K y W',sb:'saxofón, kiwi, wifi',ico:'🎷',c:'#7a5cf0',gens:['l6XKW']},
+      {id:'xkw',nm:'X, K y W',sb:'saxofón, kiwi, wifi',ico:'🎷',c:'#7a5cf0',gens:['l6XKW','l6Sale']},
+      {id:'nombres',nm:'Nombres con mayúscula',sb:'Bárbara, Guillermo, Íñigo…',ico:'🔠',c:'#ef6aa6',gens:['l6Nombre']},
       {id:'comoson',nm:'¿Cómo son?',sb:'enorme, veloz, ligera…',ico:'🐘',c:'#34ad62',gens:['l6Como']},
       {id:'signos',nm:'¿ ? y ¡ !',sb:'Preguntas y exclamaciones',ico:'❓',c:'#2f63d6',gens:['l6Signos']},
+      {id:'leo6',nm:'Leo y comprendo',sb:'Lecturas de la unidad',ico:'📚',c:'#7a5cf0',gens:['lRead6','lRead6','lFrase6','lOrden6']},
     ]},
     {id:'l-u7',lock:true,nm:'Unidad 7',sb:'La cigarra y la hormiga',worlds:[
-      {id:'cuento7',nm:'El cuento',sb:'La cigarra y la hormiga',ico:'🦗',c:'#34ad62',gens:['l7Cuento']},
-      {id:'mayus',nm:'Mayúscula y punto',sb:'El concierto es un éxito.',ico:'✍️',c:'#2f63d6',gens:['l7Mayus']},
+            {id:'mayus',nm:'Mayúscula y punto',sb:'El concierto es un éxito.',ico:'✍️',c:'#2f63d6',gens:['l7Mayus']},
       {id:'familias',nm:'Familias de palabras',sb:'hormiga, hormiguero',ico:'🐜',c:'#ffc83d',gens:['l7Familia']},
       {id:'oficios',nm:'¿Quién lo hace?',sb:'Músico, agricultora, obrera…',ico:'🧑‍🌾',c:'#e8483a',gens:['l7Quien']},
       {id:'estan',nm:'¿Cómo están?',sb:'lleno, enfadado, relajada…',ico:'🥛',c:'#7a5cf0',gens:['l7Estan']},
+      {id:'leo7',nm:'Leo y comprendo',sb:'Lecturas de la unidad',ico:'📚',c:'#7a5cf0',gens:['lRead7','lRead7','lFrase7','lOrden7']},
     ]},
     {id:'l-u8',lock:true,nm:'Unidad 8',sb:'El libro de la selva',worlds:[
-      {id:'selva',nm:'El libro de la selva',sb:'Mowgli, Balú, Baguira, Sir Kan',ico:'🐯',c:'#34ad62',gens:['l8Selva']},
+      {id:'selva',nm:'El libro de la selva',sb:'Mowgli, Balú, Baguira, Sir Kan',ico:'🐯',c:'#34ad62',gens:['l8Selva','lRead8']},
       {id:'sonidos',nm:'¿Qué sonido hacen?',sb:'ruge, croa, aúlla…',ico:'🦁',c:'#ffc83d',gens:['l8Sonido']},
       {id:'sinonimos',nm:'Significan lo mismo',sb:'escapar = huir',ico:'🟰',c:'#2f63d6',gens:['l8Sinon']},
       {id:'quehacen',nm:'¿Qué hacen?',sb:'El taxista conduce',ico:'🚕',c:'#e8483a',gens:['l8Hacen']},
       {id:'cqu8',nm:'CA, CO, CU, QUE, QUI',sb:'queso, cubo, raqueta',ico:'🎾',c:'#7a5cf0',gens:['l4CQ']},
+      {id:'leo8',nm:'Leo y comprendo',sb:'Lecturas de la unidad',ico:'📚',c:'#7a5cf0',gens:['lRead8','lRead8','lFrase8','lOrden8']},
     ]},
     {id:'l-u9',lock:true,nm:'Unidad 9',sb:'El mago Gaspar',worlds:[
       {id:'contrarios',nm:'Palabras contrarias',sb:'contenta ↔ triste',ico:'↔️',c:'#ef6aa6',gens:['l9Anton']},
-      {id:'guegui',nm:'GUE, GUI, GÜE, GÜI',sb:'guitarra, pingüino, paraguas',ico:'🎸',c:'#2f63d6',gens:['l9Gue']},
+      {id:'guegui',nm:'GUE, GUI, GÜE, GÜI',sb:'guitarra, pingüino, paraguas',ico:'🎸',c:'#2f63d6',gens:['l9Gue','l9U']},
       {id:'lenguas',nm:'La lengua que hablamos',sb:'Bon dia, Egun on, Good morning…',ico:'🌍',c:'#34ad62',gens:['l9Lengua']},
       {id:'preguntas',nm:'¿ ? y ¡ !',sb:'Preguntas y exclamaciones',ico:'❓',c:'#ffc83d',gens:['l6Signos']},
+      {id:'leo9',nm:'Leo y comprendo',sb:'Lecturas de la unidad',ico:'📚',c:'#7a5cf0',gens:['lRead9','lRead9','lFrase9','lOrden9']},
     ]},
   ]},
   {id:'ingles',nm:'English',ico:'🇬🇧',c:'#e8483a',lang:'en',sources:[['all','All'],['academia','Academy'],['cole','School']],temas:[
@@ -2135,23 +2266,30 @@ const SUBJECTS=[
       {id:'partes',nm:'Partes de la planta',sb:'Raíz, tallo, hojas, flor y fruto',ico:'🌱',c:'#2f63d6',gens:['n3Partes','n3Partes']},
       {id:'semillas',nm:'Frutos y semillas',sb:'Una semilla o muchas',ico:'🍑',c:'#ffc83d',gens:['n3Semilla']},
       {id:'estaciones',nm:'Las plantas cambian',sb:'El manzano en cada estación',ico:'🍂',c:'#e8483a',gens:['n3Estac']},
+      {id:'crecer',nm:'Sembramos semillas',sb:'¿Cómo crece una planta?',ico:'🌱',c:'#7a5cf0',gens:['n3Mas']},
     ]},
     {id:'n-u4',lock:true,nm:'Unidad 4',sb:'Los animales',worlds:[
       {id:'cuerpo',nm:'¿Cómo son?',sb:'Pelo, plumas, escamas, piel desnuda',ico:'🦊',c:'#e8483a',gens:['n4Cuerpo']},
       {id:'mueven',nm:'¿Dónde viven y cómo se mueven?',sb:'Vuela, anda, nada, repta',ico:'🐬',c:'#2f63d6',gens:['n4Mueve']},
       {id:'comen',nm:'¿Qué comen?',sb:'Carnívoros, herbívoros, omnívoros',ico:'🦁',c:'#ffc83d',gens:['n4Come']},
       {id:'nacen',nm:'¿Cómo nacen?',sb:'Vivíparos, ovíparos y crías',ico:'🐣',c:'#34ad62',gens:['n4Nacen']},
+      {id:'leo4n',nm:'Leo y comprendo',sb:'El zorro y la sopa',ico:'📚',c:'#7a5cf0',gens:['nRead4']},
+      {id:'bosques',nm:'Cuidamos los bosques',sb:'Tierra o agua, incendios, tala',ico:'🌲',c:'#2f63d6',gens:['n4Mas']},
     ]},
     {id:'n-u5',lock:true,nm:'Unidad 5',sb:'Colaboramos con la naturaleza',worlds:[
       {id:'domesticos',nm:'Animales domésticos',sb:'De compañía y de granja',ico:'🐄',c:'#ffc83d',gens:['n5Domes']},
       {id:'plantas',nm:'Lo que nos dan las plantas',sb:'Alimentos y materiales',ico:'🌽',c:'#34ad62',gens:['n5Plantas']},
       {id:'tresr',nm:'La regla de las 3 R',sb:'Reducir, reutilizar, reciclar',ico:'♻️',c:'#2f63d6',gens:['n5TresR']},
+      {id:'leo5n',nm:'Leo y comprendo',sb:'Los perros guía',ico:'📚',c:'#7a5cf0',gens:['nRead5']},
+      {id:'aportan',nm:'¿Qué nos dan?',sb:'Cera, lana, algodón…',ico:'🐑',c:'#e8483a',gens:['n5Mas']},
     ]},
     {id:'n-u6',lock:true,nm:'Unidad 6',sb:'Usamos muchas cosas',worlds:[
       {id:'materiales',nm:'¿De qué está hecho?',sb:'Madera, metal, vidrio, plástico…',ico:'🪵',c:'#e8483a',gens:['n6Material']},
       {id:'origen',nm:'Natural o artificial',sb:'De la tierra, plantas, animales',ico:'🌳',c:'#34ad62',gens:['n6Origen']},
       {id:'como',nm:'¿Cómo es el material?',sb:'Frágil, flexible, duro…',ico:'🫙',c:'#7a5cf0',gens:['n6Como']},
       {id:'maquinas',nm:'Las máquinas',sb:'¿Para qué sirven?',ico:'🌀',c:'#2f63d6',gens:['n6Maquina']},
+      {id:'leo6n',nm:'Leo y comprendo',sb:'El traje de los astronautas',ico:'📚',c:'#7a5cf0',gens:['nRead6']},
+      {id:'ordenador',nm:'Instrucciones para un ordenador',sb:'Teclado, ratón, pasos en orden',ico:'💻',c:'#ffc83d',gens:['n6Mas']},
     ]},
   ]},
   {id:'sociales',nm:'Sociales',ico:'🌍',c:'#f08a3a',temas:[
@@ -2173,22 +2311,27 @@ const SUBJECTS=[
       {id:'barrio',nm:'El barrio',sb:'Antiguo y moderno, sus lugares',ico:'🏘️',c:'#2f63d6',gens:['s3Barrio']},
       {id:'tiendas',nm:'Las tiendas',sb:'Panadería, frutería, papelería…',ico:'🛒',c:'#ffc83d',gens:['s3Tienda']},
       {id:'senales',nm:'Señales de tráfico',sb:'Stop, paso de peatones…',ico:'🛑',c:'#34ad62',gens:['s3Senal']},
+      {id:'normas',nm:'Semáforos y normas',sb:'Peatones, plaza, avenida…',ico:'🚥',c:'#7a5cf0',gens:['s3Semaforo','s3Senal2']},
     ]},
     {id:'s-u4',lock:true,nm:'Unidad 4',sb:'Exploramos nuestro entorno',worlds:[
       {id:'paisajes',nm:'Los paisajes',sb:'Costa, montaña y llanura',ico:'⛰️',c:'#34ad62',gens:['s4Paisaje']},
       {id:'agua',nm:'El agua',sb:'Mar, río, lago y embalse',ico:'🌊',c:'#2f63d6',gens:['s4Agua']},
       {id:'tiempo',nm:'¿Qué tiempo hace?',sb:'Sol, lluvia, viento, nubes',ico:'🌦️',c:'#ffc83d',gens:['s4Tiempo']},
       {id:'estaciones',nm:'Las estaciones',sb:'Primavera, verano, otoño, invierno',ico:'🍂',c:'#e8483a',gens:['s4Estacion']},
+      {id:'repaso4',nm:'Paisajes y estaciones',sb:'¿Verdad o mentira?',ico:'🗺️',c:'#7a5cf0',gens:['s4Mas']},
     ]},
     {id:'s-u5',lock:true,nm:'Unidad 5',sb:'Nos movemos por el mundo',worlds:[
       {id:'pordonde',nm:'¿Por dónde van?',sb:'Tierra, agua y aire',ico:'✈️',c:'#2f63d6',gens:['s5Medio']},
       {id:'tipos',nm:'Individual o colectivo',sb:'Pilotos, marineros, estaciones',ico:'🚌',c:'#ffc83d',gens:['s5Tipo']},
       {id:'bus',nm:'Normas del autobús',sb:'El billete, el asiento…',ico:'🎫',c:'#ef6aa6',gens:['s5Bus']},
+      {id:'leo5',nm:'Leo y comprendo',sb:'El autobús',ico:'📚',c:'#7a5cf0',gens:['sRead5']},
+      {id:'mercancias',nm:'Mercancías y construcciones',sb:'Camión, puerto, vías, aeropuerto',ico:'🚚',c:'#34ad62',gens:['s5Mas']},
     ]},
     {id:'s-u6',lock:true,nm:'Unidad 6',sb:'Avanzamos en el tiempo',worlds:[
       {id:'pasado',nm:'Pasado, presente y futuro',sb:'Reloj y calendario',ico:'⏰',c:'#7a5cf0',gens:['s6Tiempo']},
       {id:'antes',nm:'Antes y ahora',sb:'Juguetes, teléfonos, edificios',ico:'☎️',c:'#e8483a',gens:['s6Antes']},
       {id:'calendario',nm:'Días y meses',sb:'Lunes, martes… enero, febrero…',ico:'📅',c:'#34ad62',gens:['s6Dias']},
+      {id:'antiguos',nm:'Juguetes, objetos y edificios',sb:'Peonza, castillo, teatro…',ico:'🏰',c:'#ffc83d',gens:['s6Mas']},
     ]},
   ]},
 ];
@@ -2469,7 +2612,8 @@ const ELLA_FR=[['La','niña lee un cuento.'],['El','perro ladra mucho.'],['La','
  ['El','libro está en la mochila.'],['La','flor huele muy bien.'],['El','tren va muy rápido.'],['La','maestra explica la lección.'],['El','pez nada en el agua.'],
  ['La','paloma come pan.'],['El','pulpo tiene ocho patas.']];
 
-function readStory(){const st=pick(STORIES);const box=`<div class="story"><p class="story-t">${st.e} ${st.t}</p><p>${st.x}</p></div>`;
+function lUnitOpen(u){const t=SUBJECTS.flatMap(s=>s.allTemas).find(x=>x.id===u);return t&&(!t.lock||UNL[u])}
+function readStory(){const unit=LSTORIES.filter(s=>lUnitOpen(s.u));const st=unit.length&&Math.random()<.6?pick(unit):pick(STORIES);const box=`<div class="story"><p class="story-t">${st.e} ${st.t}</p><p>${st.x}</p></div>`;
   return st.q.map(([qq,ok,bad],i)=>({q:qq,say:qq,v:box,o:shuffle([[ok,'ok'],...bad.map((b,k)=>[b,'x'+k])]).map(x=>({label:x[0],value:x[1]})),a:'ok',wide:true,
     h:`Vuelve a leer el cuento. La respuesta es: <b>${ok}</b>.`,stat:['Lengua','Lectura','Mini-cuentos'],tag:'📖 Lengua · Mini-cuento',key:'st|'+st.t+'|'+i}));}
 const READ_GENS={
