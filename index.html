@@ -123,6 +123,9 @@ body.hasnav .wrap{padding-top:calc(76px + env(safe-area-inset-top,0px))}
 .du{display:inline-grid;grid-template-columns:70px 70px;font:600 52px/1.2 var(--display);text-align:center;border:3px solid var(--ink);border-radius:14px;overflow:hidden}
 .du b{font-size:28px;background:var(--o4);border-bottom:3px solid var(--ink)}
 .du>:nth-child(odd){border-right:3px solid var(--ink)}
+.strip{display:flex;gap:3px;justify-content:center;margin-top:8px}.strip span{min-width:30px;padding:4px 2px;border:2px solid var(--ink);border-radius:6px;font:600 18px var(--display);background:#fff}.strip .on{background:var(--sun)}
+.coin{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe7a3,#d9a630);border:3px solid #8a6a10;font:700 22px/1 var(--display);margin:3px}.coin small{font-size:11px;display:block}.coin.eur{background:radial-gradient(circle at 35% 30%,#f4f4f4,#b8b8b8)}
+.bill{display:inline-block;padding:14px 12px;border-radius:6px;background:#b9e3c6;border:3px solid #2e7d4f;font:700 22px var(--display);margin:3px}
 .picto{display:grid;gap:6px;background:#fff;border:2.5px solid #b9c6e4;border-radius:14px;padding:10px 14px}
 .picto>div{display:flex;align-items:center;gap:10px}.picto>div>span:first-child{font:600 18px var(--display);width:88px;text-align:right}
 .lword{font:600 clamp(30px,7vw,42px)/1.2 var(--display);letter-spacing:.03em;text-align:center;margin:6px 0 0}
@@ -1753,6 +1756,96 @@ Object.assign(G,{
 /* ================= CONTENT: subjects → temas → mundos =================
    Keep temas in chronological order (oldest first): the page shows the newest on top.
    To add new material: add generators above and a tema here.            */
+
+/* ---------- Mates · Unidades 4–9 (from the digital book, LOCKED until unlocked) ---------- */
+const DECW=['','diez','veinte','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
+function numWord(n){if(n<20)return NUM_ES[n];if(n<30)return n===20?'veinte':['veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'][n-20];
+  const d=Math.floor(n/10),u=n%10;return u?`${DECW[d]} y ${NUMW[u]}`:DECW[d]}
+const eqv=t=>`<div class="eq">${t}</div>`;
+const mTxt=(q,say,v,ok,no,h)=>({q,say,v,o:shuffle([ok,...no]).map(x=>({label:x,value:x})),a:ok,h});
+const DIAS=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'],MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIASMES=[31,28,31,30,31,30,31,31,30,31,30,31];
+Object.assign(G,{
+  /* U4 */
+  m4Recta(){const sum=Math.random()<.5;let a,b;if(sum){a=R(10,15);b=R(1,19-a)}else{a=R(12,19);b=R(1,a-10)}const r=sum?a+b:a-b;
+    return{q:'Calcula. Usa la recta numérica.',say:`¿Cuánto es ${a} ${sum?'más':'menos'} ${b}?`,v:eqv(`${a} ${sum?'+':'−'} ${b} = <b>?</b>`)+`<div class="strip">${Array.from({length:10},(_,i)=>`<span${10+i===a?' class="on"':''}>${10+i}</span>`).join('')}</div>`,o:numOpts(r,10,19),a:r,
+      h:`Desde el ${a}, ${sum?'avanza':'retrocede'} ${b}: llegas al <b>${r}</b>.`}},
+  m4Terminos(){const sum=Math.random()<.5;const a=R(5,9),b=R(1,a-1);
+    if(sum){const k=pick(['sumandos','total']);return mTxt(`En ${a} + ${b} = ${a+b}, ¿cómo se llama el <b>${k==='total'?a+b:a+' y '+b}</b>?`,`¿Cómo se llama?`,'',k==='total'?'el total':'los sumandos',k==='total'?['los sumandos','la diferencia']:['el total','el minuendo'],'Los números que se suman son los <b>sumandos</b>; el resultado es el <b>total</b>.')}
+    const k=pick(['minuendo','sustraendo','diferencia']);const n={minuendo:a,sustraendo:b,diferencia:a-b}[k];
+    return mTxt(`En ${a} − ${b} = ${a-b}, ¿qué es el <b>${n}</b>?`,`¿Qué es el ${n}?`,'',`el ${k}`.replace('el diferencia','la diferencia'),['el minuendo','el sustraendo','la diferencia'].filter(x=>!x.endsWith(k)),'<b>Minuendo</b> − <b>sustraendo</b> = <b>diferencia</b>.')},
+  m4Tres(){const a=R(1,9),b=R(1,9),c=R(1,9);if(a+b+c>19)return G.m4Tres();const r=a+b+c;
+    return{q:'Suma los tres números.',say:`¿Cuánto es ${a} más ${b} más ${c}?`,v:eqv(`${a} + ${b} + ${c} = <b>?</b>`),o:numOpts(r,3,19),a:r,h:`${a} + ${b} = ${a+b}, y ${a+b} + ${c} = <b>${r}</b>.`}},
+  m4Dias(){const i=R(0,6),k=pick(['desp','antes','finde']);
+    if(k==='finde')return mTxt('¿Qué días son el fin de semana?','¿Qué días son el fin de semana?',bigv('🛝'),'sábado y domingo',['viernes y sábado','lunes y martes'],'El fin de semana es <b>sábado y domingo</b>: no hay cole.');
+    const ans=k==='desp'?DIAS[(i+1)%7]:DIAS[(i+6)%7];
+    return mTxt(`¿Qué día va ${k==='desp'?'después del':'antes del'} <b>${DIAS[i]}</b>?`,`¿Qué día va ${k==='desp'?'después del':'antes del'} ${DIAS[i]}?`,bigv('📅'),ans,shuffle(DIAS.filter(d=>d!==ans&&d!==DIAS[i])).slice(0,2),`${k==='desp'?DIAS[i]+' → <b>'+ans+'</b>':'<b>'+ans+'</b> → '+DIAS[i]}`)},
+  m4IzqDer(){const it=shuffle([['🎮','la consola'],['🤖','el robot'],['🐱','el gato'],['⚽','la pelota'],['🧸','el osito']]).slice(0,3);const side=pick([0,2]);
+    return mTxt(`¿Dónde está <b>${it[side][1]}</b>? (mira desde tu lado)`,`¿Dónde está ${it[side][1]}?`,`<div class="row" style="font-size:64px">${it.map(x=>x[0]).join(' ')}</div>`,side===0?'a la izquierda':'a la derecha',[side===0?'a la derecha':'a la izquierda','en el medio'],`Está a la <b>${side===0?'izquierda':'derecha'}</b>.`)},
+  m4Problema(){const S=[()=>{const a=R(6,10),b=R(2,a-1);return[`Tenía ${a} fichas y me quedan ${b}. ¿Cuántas fichas he perdido?`,a-b,`${a} − ${b}`]},()=>{const a=R(7,10),b=R(2,a-1);return[`Había ${a} bolos y ha tirado ${b}. ¿Cuántos quedan de pie?`,a-b,`${a} − ${b}`]},
+      ()=>{const a=R(5,9),b=R(1,a-1);return[`Necesito ${a} cartas y tengo ${b}. ¿Cuántas me faltan?`,a-b,`${a} − ${b}`]},()=>{const a=R(4,9),b=R(2,9);return[`Tengo ${a} juegos y me regalan ${b}. ¿Cuántos tengo ahora?`,a+b,`${a} + ${b}`]}];
+    const [t,r,op]=pick(S)();return{q:t,say:t,v:bigv(pick(['🧩','🎳','🃏','🎲'])),o:numOpts(r,0,19),a:r,h:`Operación: ${op} = <b>${r}</b>.`}},
+  /* U5 */
+  m5Num(){const n=R(20,39),k=pick([0,1,2]);
+    if(k===0)return{q:'¿Qué número es?',say:`${Math.floor(n/10)} decenas y ${n%10} unidades. ¿Qué número es?`,v:duBox(Math.floor(n/10),n%10),o:numOpts(n,20,39),a:n,h:`${Math.floor(n/10)} decenas y ${n%10} unidades = <b>${n}</b>.`};
+    if(k===1)return mTxt(`¿Cómo se escribe el <b>${n}</b>?`,'¿Cómo se escribe este número?',eqv(n),numWord(n),[numWord(n<39?n+1:n-2),numWord(n<30?n+10:n-10)],`${n} se escribe <b>${numWord(n)}</b>.`);
+    const d=Math.floor(n/10)*10;return{q:'¿Cuánto es?',say:`¿Cuánto es ${d} más ${n%10}?`,v:eqv(`${d} + ${n%10} = <b>?</b>`),o:numOpts(n,20,39),a:n,h:`${d} + ${n%10} = <b>${n}</b>.`}},
+  m5Decenas(){const a=R(1,5)*10,b=R(1,4)*10,sum=Math.random()<.6||a<=b;const r=sum?a+b:a-b;if(r>90)return G.m5Decenas();
+    return{q:'Suma o resta decenas.',say:`¿Cuánto es ${a} ${sum?'más':'menos'} ${b}?`,v:eqv(`${a} ${sum?'+':'−'} ${b} = <b>?</b>`),o:shuffle([r,r+10,Math.max(0,r-10)===r?r+20:Math.max(0,r-10)]).map(x=>({label:`<span class="num">${x}</span>`,value:x})),a:r,
+      h:`${a/10} decenas ${sum?'+':'−'} ${b/10} = <b>${r/10} decenas</b> = ${r}.`}},
+  m5Suma2(){const a=R(11,24),b=R(11,30);if((a%10)+(b%10)>9||a+b>59)return G.m5Suma2();const r=a+b;
+    return{q:'Suma: primero las unidades, después las decenas.',say:`¿Cuánto es ${a} más ${b}?`,v:vert(a,b,'+'),o:numOpts(r,20,59),a:r,h:`Unidades: ${a%10} + ${b%10} = ${r%10}. Decenas: ${Math.floor(a/10)} + ${Math.floor(b/10)} = ${Math.floor(r/10)}. Total: <b>${r}</b>.`}},
+  m5Calendario(){const k=R(0,3),m=R(0,11);
+    if(k===0)return mTxt(`¿Cuántos días tiene <b>${MESES[m]}</b>?`,`¿Cuántos días tiene ${MESES[m]}?`,bigv('🗓️'),m===1?'28 o 29':String(DIASMES[m]),['30','31','28 o 29'].filter(x=>x!==(m===1?'28 o 29':String(DIASMES[m]))),`${MESES[m]} tiene <b>${m===1?'28 o 29':DIASMES[m]}</b> días.`);
+    if(k===1)return mTxt(`¿Qué mes va después de <b>${MESES[m]}</b>?`,`¿Qué mes va después de ${MESES[m]}?`,bigv('📅'),MESES[(m+1)%12],shuffle(MESES.filter((x,i)=>i!==m&&i!==(m+1)%12)).slice(0,2),`${MESES[m]} → <b>${MESES[(m+1)%12]}</b>.`);
+    if(k===2)return mTxt('¿Cuántos meses tiene un año?','¿Cuántos meses tiene un año?',bigv('📆'),'12',['7','10'],'Un año tiene <b>12</b> meses.');
+    return mTxt(`¿Qué mes va antes de <b>${MESES[m]}</b>?`,`¿Qué mes va antes de ${MESES[m]}?`,bigv('📅'),MESES[(m+11)%12],shuffle(MESES.filter((x,i)=>i!==m&&i!==(m+11)%12)).slice(0,2),`<b>${MESES[(m+11)%12]}</b> → ${MESES[m]}.`)},
+  m5Operacion(){const S=[()=>{const a=R(5,9),b=R(3,6);return[`Tenía ${a} libros. Me han regalado ${b} más. ¿Cuántos tengo ahora?`,'sumar',`${a} + ${b} = ${a+b}`]},()=>{const a=R(8,12),b=R(2,5);return[`Tenía ${a} cromos y he regalado ${b}. ¿Cuántos me quedan?`,'restar',`${a} − ${b} = ${a-b}`]},
+      ()=>{const a=R(10,20),b=R(10,20);return[`En una partida hago ${a} puntos y en otra ${b}. ¿Cuántos puntos en total?`,'sumar',`${a} + ${b} = ${a+b}`]},()=>{const a=R(20,30),b=R(2,9);return[`Hay ${a} niños en el patio y se van ${b}. ¿Cuántos quedan?`,'restar',`${a} − ${b} = ${a-b}`]}];
+    const [t,ok,op]=pick(S)();return mTxt(t+'<br><b>¿Hay que sumar o restar?</b>',t,'',ok,[ok==='sumar'?'restar':'sumar'],ok==='sumar'?`Ahora hay <b>más</b>: sumamos. ${op}.`:`Ahora hay <b>menos</b>: restamos. ${op}.`)},
+  /* U6 */
+  m6Num(){const n=R(40,59),k=pick([0,1,2]);
+    if(k===0)return{q:'¿Qué número es?',say:`${Math.floor(n/10)} decenas y ${n%10} unidades. ¿Qué número es?`,v:duBox(Math.floor(n/10),n%10),o:numOpts(n,40,59),a:n,h:`${Math.floor(n/10)} decenas y ${n%10} unidades = <b>${n}</b>.`};
+    if(k===1)return mTxt(`¿Cómo se escribe el <b>${n}</b>?`,'¿Cómo se escribe este número?',eqv(n),numWord(n),[numWord(n<59?n+1:n-2),numWord(n<50?n+10:n-10)],`${n} se escribe <b>${numWord(n)}</b>.`);
+    let a=R(21,59),b=R(21,59);while(a===b)b=R(21,59);return mTxt('¿Cuál es el número <b>mayor</b>?','¿Cuál es el número mayor?','',String(Math.max(a,b)),[String(Math.min(a,b))],`Mira las decenas primero: <b>${Math.max(a,b)}</b> es mayor que ${Math.min(a,b)}.`)},
+  m6Resta2(){const a=R(25,59),b=R(11,a-11);if((a%10)<(b%10))return G.m6Resta2();const r=a-b;
+    return{q:'Resta: primero las unidades, después las decenas.',say:`¿Cuánto es ${a} menos ${b}?`,v:vert(a,b,'−'),o:numOpts(r,0,59),a:r,h:`Unidades: ${a%10} − ${b%10} = ${r%10}. Decenas: ${Math.floor(a/10)} − ${Math.floor(b/10)} = ${Math.floor(r/10)}. Quedan <b>${r}</b>.`}},
+  m6Tres(){const a=R(10,20),b=R(10,20),c=R(1,15);if((a%10)+(b%10)+(c%10)>9)return G.m6Tres();const r=a+b+c;
+    return{q:'Suma los tres números.',say:`¿Cuánto es ${a} más ${b} más ${c}?`,v:eqv(`${a} + ${b} + ${c} = <b>?</b>`),o:numOpts(r,20,59),a:r,h:`${a} + ${b} = ${a+b}; ${a+b} + ${c} = <b>${r}</b>.`}},
+  m6Litro(){const M=[['🛁','la bañera','más'],['🏊','la piscina','más'],['🪣','el cubo de fregar','más'],['🥛','el vaso','menos'],['☕','la taza','menos'],['🧃','el zumo pequeño','menos'],['🍶','la jarrita','menos']];const [e,n,ok]=pick(M);
+    return mTxt(`¿En ${n} cabe más o menos de <b>1 litro</b>?`,`¿En ${n} cabe más o menos de un litro?`,bigv(e),`cabe ${ok} de 1 litro`,[`cabe ${ok==='más'?'menos':'más'} de 1 litro`],`En ${n} cabe <b>${ok}</b> de 1 litro.`)},
+  m6TotalDif(){const S=[[`Hay 17 gorros azules y 12 amarillos. ¿Cuántos gorros hay?`,'el total'],[`Había 17 toallas. Se han usado 12. ¿Cuántas quedan?`,'la diferencia'],[`Lucía tiene 7 puntos y necesita 11. ¿Cuántos le faltan?`,'la diferencia'],[`Lucía ganó 2 partidos de 11 puntos. ¿Cuántos puntos en total?`,'el total'],[`Juan hizo 7 puntos y Eva 11. ¿Cuántos sumaron los dos?`,'el total'],[`Tengo 25 € y el balón cuesta 13 €. ¿Cuánto me sobra?`,'la diferencia']];
+    const [t,ok]=pick(S);return mTxt(t+'<br><b>¿Qué hay que calcular?</b>',t,'',ok,[ok==='el total'?'la diferencia':'el total'],ok==='el total'?'Juntamos: calculamos <b>el total</b> (suma).':'Comparamos o quitamos: calculamos <b>la diferencia</b> (resta).')},
+  /* U7 */
+  m7Num(){const n=R(60,79),k=pick([0,1]);
+    if(k===0)return mTxt(`¿Cómo se escribe el <b>${n}</b>?`,'¿Cómo se escribe este número?',eqv(n),numWord(n),[numWord(n<79?n+1:n-2),numWord(n<70?n+10:n-10)],`${n} se escribe <b>${numWord(n)}</b>.`);
+    return{q:'¿Qué número es?',say:`${Math.floor(n/10)} decenas y ${n%10} unidades. ¿Qué número es?`,v:duBox(Math.floor(n/10),n%10),o:numOpts(n,60,79),a:n,h:`${Math.floor(n/10)} decenas y ${n%10} unidades = <b>${n}</b>.`}},
+  m7Peso(){const P=[['🍉','la sandía',5],['🍎','la manzana',1],['🍍','la piña',3],['🍌','el plátano',1],['🐘','el elefante',9],['🐭','el ratón',0],['📚','los libros',4],['🪶','la pluma',0]];let [a,b]=shuffle(P).slice(0,2);if(a[2]===b[2])return G.m7Peso();
+    return mTxt(`¿${a[1][0].toUpperCase()+a[1].slice(1)} pesa más o menos que ${b[1]}?`,`¿${a[1]} pesa más o menos que ${b[1]}?`,`<div class="row" style="font-size:64px">${a[0]} ⚖️ ${b[0]}</div>`,a[2]>b[2]?'pesa más':'pesa menos',[a[2]>b[2]?'pesa menos':'pesa más','pesan igual'],`${a[1]} <b>${a[2]>b[2]?'pesa más':'pesa menos'}</b>. Para comparar pesos usamos la balanza.`)},
+  m7Par(){const n=R(1,30),par=n%2===0;
+    return mTxt(`¿El <b>${n}</b> es par o impar?`,`¿El ${n} es par o impar?`,`<div class="row" style="font-size:30px">${'🟡'.repeat(Math.min(n,20))}${n>20?'…':''}</div>`,par?'par':'impar',[par?'impar':'par'],par?`${n} acaba en ${n%10}: es <b>par</b> (se reparte en parejas sin que sobre).`:`${n} acaba en ${n%10}: es <b>impar</b> (al hacer parejas sobra uno).`)},
+  m7Poligono(){const F=[['triángulo',3,'🔺'],['cuadrado',4,'🟥'],['rectángulo',4,'▭'],['pentágono',5,'⬟'],['hexágono',6,'⬢']];const [n,l,e]=pick(F);
+    if(Math.random()<.5)return mTxt('¿Qué figura es?','¿Qué figura es?',`<div class="big">${e}</div>`,n,shuffle(F.filter(x=>x[0]!==n)).slice(0,2).map(x=>x[0]),`Es un <b>${n}</b>: tiene ${l} lados.`);
+    return{q:`¿Cuántos lados tiene un <b>${n}</b>?`,say:`¿Cuántos lados tiene un ${n}?`,v:`<div class="big">${e}</div>`,o:numOpts(l,3,6),a:l,h:`Un ${n} tiene <b>${l}</b> lados.`}},
+  /* U8 */
+  m8Llevando(){const a=R(12,48),b=R(5,39);if((a%10)+(b%10)<10||a+b>99)return G.m8Llevando();const r=a+b;
+    return{q:'Suma llevando.',say:`¿Cuánto es ${a} más ${b}?`,v:vert(a,b,'+'),o:numOpts(r,10,99),a:r,h:`Unidades: ${a%10} + ${b%10} = ${(a%10)+(b%10)}: escribo ${r%10} y <b>me llevo 1</b>. Decenas: ${Math.floor(a/10)} + ${Math.floor(b/10)} + 1 = ${Math.floor(r/10)}. Total: <b>${r}</b>.`}},
+  m8Lleva(){const a=R(11,58),b=R(11,39);const lleva=(a%10)+(b%10)>9;
+    return mTxt(`¿La suma <b>${a} + ${b}</b> es llevando?`,`¿${a} más ${b} es una suma llevando?`,vert(a,b,'+'),lleva?'sí, es llevando':'no, sin llevar',[lleva?'no, sin llevar':'sí, es llevando'],`Unidades: ${a%10} + ${b%10} = ${(a%10)+(b%10)}. ${lleva?'Pasa de 9: <b>se lleva 1</b>.':'No pasa de 9: <b>sin llevar</b>.'}`)},
+  m8Reparto(){const p=pick([2,3,4,5]),c=R(2,5),t=p*c;const e=pick(['🍪','🍬','🧁','🍓']);
+    return{q:`Reparte <b>${t}</b> ${e} entre <b>${p}</b> niños en partes iguales. ¿Cuántos para cada uno?`,say:`Reparte ${t} entre ${p} niños en partes iguales. ¿Cuántos le tocan a cada uno?`,v:`<div class="row" style="font-size:30px;flex-wrap:wrap">${e.repeat(t)}</div>`,o:numOpts(c,1,10),a:c,h:`${p} grupos de <b>${c}</b>: ${Array(p).fill(c).join(' + ')} = ${t}.`}},
+  m8SumaResta(){const a=R(10,40),b=R(5,30),c=a+b;
+    return{q:`Si <b>${a} + ${b} = ${c}</b>, ¿cuánto es ${c} − ${b}?`,say:`Si ${a} más ${b} son ${c}, ¿cuánto es ${c} menos ${b}?`,v:'',o:numOpts(a,0,99),a,h:`La resta deshace la suma: ${c} − ${b} = <b>${a}</b>.`}},
+  /* U9 */
+  m9Monedas(){const C=[1,2,5,10,20,50];const k=R(2,3);const ms=Array.from({length:k},()=>pick(C));const t=ms.reduce((x,y)=>x+y,0);
+    return{q:'¿Cuántos céntimos hay?',say:'Cuenta las monedas. ¿Cuántos céntimos hay?',v:`<div class="row">${ms.map(m=>`<span class="coin">${m}<small>cts</small></span>`).join('')}</div>`,o:numOpts(t,1,99),a:t,h:`${ms.join(' + ')} = <b>${t} céntimos</b>.`}},
+  m9Euros(){const B=[1,2,5,10,20,50];const k=R(2,3);const ms=Array.from({length:k},()=>pick(B));const t=ms.reduce((x,y)=>x+y,0);if(t>99)return G.m9Euros();
+    return{q:'¿Cuántos euros hay?',say:'¿Cuántos euros hay?',v:`<div class="row">${ms.map(m=>m<=2?`<span class="coin eur">${m}€</span>`:`<span class="bill">${m} €</span>`).join('')}</div>`,o:numOpts(t,1,99),a:t,h:`${ms.join(' + ')} = <b>${t} €</b>.`}},
+  m9Cent(){return mTxt('¿Cuántos céntimos tiene 1 euro?','¿Cuántos céntimos tiene un euro?',bigv('💶'),'100 céntimos',['10 céntimos','50 céntimos'],'1 euro = <b>100 céntimos</b>.')},
+  m9Comprar(){const p=R(8,25),d=R(5,30);
+    return mTxt(`Tienes <b>${d} €</b>. El juguete cuesta <b>${p} €</b>. ¿Puedes comprarlo?`,`Tienes ${d} euros y el juguete cuesta ${p}. ¿Puedes comprarlo?`,bigv(pick(['🤖','🪀','🧸','⚽'])),d>=p?'sí':'no',[d>=p?'no':'sí'],d>=p?`${d} € es más que ${p} €: <b>sí</b>, y te sobran ${d-p} €.`:`${d} € es menos que ${p} €: <b>no</b>, te faltan ${p-d} €.`)},
+});
+
 const SUBJECTS=[
   {id:'mates',nm:'Matemáticas',ico:'🔢',c:'#2f63d6',temas:[
     {id:'m-u1',nm:'Unidad 1',sb:'Los números hasta el 10',worlds:[
@@ -1776,6 +1869,43 @@ const SUBJECTS=[
       {id:'problemas3',nm:'Problemas y gráficos',sb:'Datos, operación y solución',ico:'🧩',c:'#34ad62',gens:['m3Problema','m3Problema','m3Problema','m3Pictograma']},
       {id:'lineas',nm:'Tipos de líneas',sb:'Curva, recta, poligonal…',ico:'〰️',c:'#7a5cf0',gens:['m3TipoLinea','m3AbiertaCerrada','m3Interior']},
       {id:'igual',nm:'El signo =',sb:'Lo de cada lado vale igual',ico:'⚖️',c:'#ef6aa6',gens:['m3Descompon','m3Balanza','m3ValeIgual','m3Verdad']},
+    ]},
+    {id:'m-u4',lock:true,nm:'Unidad 4',sb:'Sumas y restas en la recta numérica',worlds:[
+      {id:'recta',nm:'En la recta numérica',sb:'11 + 7, 17 − 5',ico:'📏',c:'#2f63d6',gens:['m4Recta','m4Recta']},
+      {id:'terminos',nm:'Los números de una suma y una resta',sb:'Sumandos, minuendo, diferencia',ico:'🔢',c:'#7a5cf0',gens:['m4Terminos']},
+      {id:'tres',nm:'Sumas de tres números',sb:'7 + 3 + 4',ico:'➕',c:'#34ad62',gens:['m4Tres']},
+      {id:'dias',nm:'Los días de la semana',sb:'Antes, después, fin de semana',ico:'📅',c:'#ffc83d',gens:['m4Dias']},
+      {id:'izqder',nm:'Izquierda y derecha',sb:'¿Dónde está?',ico:'👐',c:'#ef6aa6',gens:['m4IzqDer']},
+      {id:'problemas4',nm:'Problemas',sb:'Datos, operación y solución',ico:'🎳',c:'#e8483a',gens:['m4Problema']},
+    ]},
+    {id:'m-u5',lock:true,nm:'Unidad 5',sb:'Los números hasta el 39',worlds:[
+      {id:'hasta39',nm:'Del 20 al 39',sb:'Veintiuno… treinta y nueve',ico:'🎏',c:'#2f63d6',gens:['m5Num','m5Num']},
+      {id:'decenas5',nm:'Sumar y restar decenas',sb:'20 + 10, 30 − 10',ico:'🔟',c:'#ffc83d',gens:['m5Decenas']},
+      {id:'dos',nm:'Sumar números de dos cifras',sb:'16 + 21',ico:'🌷',c:'#34ad62',gens:['m5Suma2']},
+      {id:'calendario',nm:'El calendario',sb:'Meses y días',ico:'🗓️',c:'#e8483a',gens:['m5Calendario']},
+      {id:'operacion',nm:'Elegir la operación',sb:'¿Sumar o restar?',ico:'🤔',c:'#7a5cf0',gens:['m5Operacion']},
+    ]},
+    {id:'m-u6',lock:true,nm:'Unidad 6',sb:'Sumas y restas hasta el 59',worlds:[
+      {id:'hasta59',nm:'Del 40 al 59',sb:'Cuarenta… cincuenta y nueve',ico:'🏍️',c:'#2f63d6',gens:['m6Num','m6Num']},
+      {id:'resta2',nm:'Restar números de dos cifras',sb:'56 − 33',ico:'➖',c:'#e8483a',gens:['m6Resta2']},
+      {id:'tres6',nm:'Sumar tres números',sb:'13 + 10 + 11',ico:'➕',c:'#34ad62',gens:['m6Tres']},
+      {id:'litro',nm:'El litro',sb:'¿Cabe más o menos de 1 litro?',ico:'🥛',c:'#ffc83d',gens:['m6Litro']},
+      {id:'totaldif',nm:'¿El total o la diferencia?',sb:'Razonar qué hay que calcular',ico:'🤔',c:'#7a5cf0',gens:['m6TotalDif']},
+    ]},
+    {id:'m-u7',lock:true,nm:'Unidad 7',sb:'La tabla numérica',worlds:[
+      {id:'hasta79',nm:'Del 60 al 79',sb:'Sesenta… setenta y nueve',ico:'🍊',c:'#2f63d6',gens:['m7Num']},
+      {id:'peso',nm:'¿Pesa más o menos?',sb:'La balanza',ico:'⚖️',c:'#ffc83d',gens:['m7Peso']},
+      {id:'pares',nm:'Pares e impares',sb:'¿Sobra uno?',ico:'👯',c:'#ef6aa6',gens:['m7Par']},
+      {id:'poligonos',nm:'Los polígonos',sb:'Triángulo, cuadrado, pentágono…',ico:'🔺',c:'#34ad62',gens:['m7Poligono']},
+    ]},
+    {id:'m-u8',lock:true,nm:'Unidad 8',sb:'Sumas llevando',worlds:[
+      {id:'llevando',nm:'Sumar llevando',sb:'54 + 38',ico:'🖍️',c:'#e8483a',gens:['m8Llevando','m8Llevando','m8Lleva']},
+      {id:'repartos',nm:'Repartos iguales',sb:'Para cada uno lo mismo',ico:'🍪',c:'#ffc83d',gens:['m8Reparto']},
+      {id:'sumaresta',nm:'La suma y la resta',sb:'Si 12 + 5 = 17…',ico:'🔁',c:'#7a5cf0',gens:['m8SumaResta']},
+    ]},
+    {id:'m-u9',lock:true,nm:'Unidad 9',sb:'El dinero y el tiempo',worlds:[
+      {id:'centimos',nm:'Los céntimos',sb:'Cuenta las monedas',ico:'🪙',c:'#ffc83d',gens:['m9Monedas','m9Cent']},
+      {id:'euros',nm:'Los euros',sb:'Monedas y billetes',ico:'💶',c:'#34ad62',gens:['m9Euros','m9Euros','m9Comprar']},
     ]},
   ]},
   {id:'lengua',nm:'Lengua',ico:'📖',c:'#ef6aa6',temas:[
