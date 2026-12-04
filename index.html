@@ -526,6 +526,9 @@ const bigv=e=>`<div class="big">${e}</div>`;
 
 /* ================= ENGLISH vocabulary ================= */
 const TABLE_SVG='<svg viewBox="0 0 64 64" width="1em" height="1em" aria-label="table" style="vertical-align:-.12em"><rect x="6" y="18" width="52" height="9" rx="3" fill="#c98a4b" stroke="#1d2b5a" stroke-width="3"/><rect x="11" y="27" width="7" height="28" rx="2" fill="#a86b33" stroke="#1d2b5a" stroke-width="3"/><rect x="46" y="27" width="7" height="28" rx="2" fill="#a86b33" stroke="#1d2b5a" stroke-width="3"/></svg>';
+const PARTYHAT_SVG='<svg viewBox="0 0 64 64" width="1em" height="1em" aria-label="party hat" style="vertical-align:-.12em"><path d="M32 6L14 56h36z" fill="#7a5cf0" stroke="#1d2b5a" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 22l10 6M21 36l18 8M17 48l26 6" stroke="#ffc83d" stroke-width="4"/><circle cx="32" cy="7" r="5" fill="#ef6aa6" stroke="#1d2b5a" stroke-width="2"/><path d="M12 56h40" stroke="#1d2b5a" stroke-width="4" stroke-linecap="round"/></svg>';
+const CRACKER_SVG='<svg viewBox="0 0 64 64" width="1em" height="1em" aria-label="cracker" style="vertical-align:-.12em"><g transform="rotate(-25 32 32)"><path d="M4 22l12 6v8L4 42z" fill="#ffc83d" stroke="#1d2b5a" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 22l-12 6v8l12 6z" fill="#ffc83d" stroke="#1d2b5a" stroke-width="2.5" stroke-linejoin="round"/><rect x="16" y="24" width="32" height="16" rx="4" fill="#e8483a" stroke="#1d2b5a" stroke-width="2.5"/><path d="M24 24v16M40 24v16" stroke="#ffc83d" stroke-width="3"/></g></svg>';
+const EGG_SVG='<svg viewBox="0 0 64 64" width="1em" height="1em" aria-label="Easter egg" style="vertical-align:-.12em"><path d="M32 4C18 4 10 26 10 40c0 12 10 20 22 20s22-8 22-20C54 26 46 4 32 4z" fill="#8fd3ff" stroke="#1d2b5a" stroke-width="2.5"/><path d="M12 30q5-5 10 0t10 0 10 0 10 0" stroke="#ef6aa6" stroke-width="4" fill="none"/><path d="M11 44h42" stroke="#ffc83d" stroke-width="5"/><circle cx="24" cy="18" r="3" fill="#34ad62"/><circle cx="40" cy="18" r="3" fill="#34ad62"/><circle cx="32" cy="54" r="3" fill="#7a5cf0"/></svg>';
 const DOLL_SVG='<svg viewBox="0 0 64 64" width="1em" height="1em" aria-label="doll" style="vertical-align:-.12em"><path d="M18 26c-4 10-2 20 2 24M46 26c4 10 2 20-2 24" stroke="#8a4b20" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="32" cy="22" r="13" fill="#ffd9b8" stroke="#1d2b5a" stroke-width="2.5"/><path d="M19 20c2-10 24-12 26 0-6-4-18-5-26 0z" fill="#8a4b20" stroke="#1d2b5a" stroke-width="2"/><circle cx="27" cy="23" r="1.8" fill="#1d2b5a"/><circle cx="37" cy="23" r="1.8" fill="#1d2b5a"/><path d="M28 29q4 3 8 0" stroke="#e8483a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M22 36h20l7 22H15z" fill="#ef6aa6" stroke="#1d2b5a" stroke-width="2.5" stroke-linejoin="round"/></svg>';
 const TABLET_SVG='<svg viewBox="0 0 64 64" width="1em" height="1em" aria-label="tablet" style="vertical-align:-.12em"><rect x="8" y="12" width="48" height="40" rx="6" fill="#2b2f3a" stroke="#1d2b5a" stroke-width="2.5"/><rect x="13" y="17" width="38" height="30" rx="2" fill="#8fd3ff"/><circle cx="24" cy="30" r="4" fill="#ffc83d"/><path d="M13 47l12-10 8 6 8-8 10 12z" fill="#34ad62"/></svg>';
 const RECORDER_SVG='<svg viewBox="0 0 64 64" width="1em" height="1em" aria-label="recorder" style="vertical-align:-.12em"><g transform="rotate(-35 32 32)"><rect x="27" y="4" width="10" height="9" rx="3" fill="#f3e3c3" stroke="#1d2b5a" stroke-width="2.5"/><rect x="28" y="12" width="8" height="40" rx="3" fill="#f3e3c3" stroke="#1d2b5a" stroke-width="2.5"/><path d="M27 51h10l3 9H24z" fill="#e7cfa0" stroke="#1d2b5a" stroke-width="2.5" stroke-linejoin="round"/><g fill="#1d2b5a"><circle cx="32" cy="20" r="1.8"/><circle cx="32" cy="26" r="1.8"/><circle cx="32" cy="32" r="1.8"/><circle cx="32" cy="38" r="1.8"/><circle cx="32" cy="44" r="1.8"/></g></g></svg>';
@@ -555,6 +558,10 @@ const V={
   toys:[['ball','⚽','pelota','Tengo una pelota.'],['doll',DOLL_SVG,'muñeca','Tengo una muñeca.'],['bike','🚲','bici','Tengo una bici.'],
     ['puzzle','🧩','puzle','Tengo un puzle.'],['scooter','🛴','patinete','Tengo un patinete.'],['car','🚗','coche','Tengo un coche.'],
     ['teddy','🧸','osito de peluche','Tengo un osito de peluche.'],['recorder',RECORDER_SVG,'flauta','Tengo una flauta.']],
+  /* School · Open Up 1 · special days (Happy Birthday, Happy Christmas, Happy Easter) */
+  birthday:[['birthday cake','🎂','tarta de cumpleaños'],['present','🎁','regalo'],['party hat',PARTYHAT_SVG,'gorro de fiesta'],['balloon','🎈','globo'],['party bag','🛍️','bolsa de chuches'],['birthday card','💌','tarjeta de cumpleaños']],
+  christmas:[['stocking','🧦','calcetín de Navidad'],['bell','🔔','campana'],['star','⭐','estrella'],['cracker',CRACKER_SVG,'petardo de Navidad'],['reindeer','🦌','reno'],['Christmas tree','🎄','árbol de Navidad']],
+  easter:[['lamb','🐑','corderito'],['Easter egg',EGG_SVG,'huevo de Pascua'],['chick','🐣','pollito'],['bunny','🐰','conejito'],['Easter basket','🧺','cesta de Pascua'],['flower','🌼','flor']],
   /* Unit 1 · Culture: eco-friendly transport */
   transport:[['bike','🚲','bici'],['scooter','🛴','patinete'],['electric car','<span class="toyv">🚗<i>⚡</i></span>','coche eléctrico'],
     ['electric bus','<span class="toyv">🚌<i>⚡</i></span>','autobús eléctrico'],['helmet','⛑️','casco']],
@@ -850,6 +857,14 @@ const G={
   toyColour(){const t=pick(V.toys.filter(x=>['ball','car','teddy','bike','scooter','puzzle'].includes(x[0])));const {ans,set}=choose(V.colours.filter(c=>c[0]!=='white'),3);
     return E(`Touch the <em>${ans[0].toUpperCase()}</em> ${t[0]}.`,`Touch the ${ans[0]} ${t[0]}.`,'',
       set.map(c=>({label:`<span class="toyc" style="background:${c[1]}">${t[1]}</span>`,value:c[0]})),ans[0],`The <b>${ans[0]}</b> ${t[0]}: <span class="toyc sm" style="background:${ans[1]}">${t[1]}</span>`,{es:`Toca el ${t[2]} de color ${ans[0].toUpperCase()} (${ans[2]}).`})},
+  /* ---------- School · Special days ---------- */
+  spWhat(k){const {ans,set}=choose(V[k]);return E("What's this?","What's this?",bigv(ans[1]),set.map(a=>({label:a[0],value:a[0]})),ans[0],`It's a <b>${ans[0]}</b> (${ans[2]}).`,{es:'¿Qué es?'})},
+  spTouch(k){const {ans,set}=choose(V[k],4);return E(`Touch the <em>${ans[0].toUpperCase()}</em>.`,`Touch the ${ans[0]}.`,'',set.map(a=>({label:emo(a[1]),value:a[0]})),ans[0],`The <b>${ans[0]}</b> = ${ans[2]}.`,{es:`Toca: ${ans[0].toUpperCase()}.`})},
+  spIsIt(k){const L=V[k],t=pick(L),yes=Math.random()<.5,asked=yes?t:pick(L.filter(x=>x!==t));
+    return E(`Look! Is it a <em>${asked[0]}</em>?`,`Is it a ${asked[0]}?`,bigv(t[1]),[{label:'Yes, it is.',value:'y'},{label:"No, it isn't.",value:'n'}],yes?'y':'n',
+      yes?`<b>Yes, it is.</b> It's a ${t[0]}.`:`<b>No, it isn't.</b> It's a ${t[0]} (${t[2]}).`,{es:`¿Es un/a «${asked[0]}»? Contesta Yes, it is / No, it isn't.`})},
+  spGreet(){const D=[['🎂','Happy Birthday!','birthday'],['🎄','Happy Christmas!','christmas'],['🐣','Happy Easter!','easter']];const t=pick(D);const e=pick(V[t[2]].filter(x=>x[1]!==t[0]))[1];
+    return E('What do you say?','What do you say?',`<div class="row"><span style="font-size:80px">${t[0]}</span><span style="font-size:80px">${e}</span></div>`,shuffle(D).map(d=>({label:d[1],value:d[1]})),t[1],`We say <b>${t[1]}</b>`,{es:'¿Qué dices en esta fiesta?'})},
   /* ---------- School · Starter: Welcome to Open Up ---------- */
   hiDialog(){const D=[["Hello! What's your name?","I'm Jess.",'¡Hola! ¿Cómo te llamas?'],['How old are you?',"I'm 7.",'¿Cuántos años tienes?'],
       ["What's your favourite colour?",'My favourite colour is red.','¿Cuál es tu color favorito?'],['How are you?',"I'm happy!",'¿Cómo estás?'],['Hello!','Hello!','¡Hola!']];
@@ -1305,6 +1320,8 @@ const WHY={
 const WHY_Q={ // option meaning depends on the question
  'Dentro':'Dentro es bajo techo, entre las paredes del cole.','Fuera':'Fuera es al aire libre, sin techo.','No':'La fruta viene del campo y la tocan muchas manos.',
 };
+{const SP={what:G.spWhat,touch:G.spTouch,isit:G.spIsIt};delete G.spWhat;delete G.spTouch;delete G.spIsIt;
+  ['birthday','christmas','easter'].forEach(k=>{G['spWhat_'+k]=()=>SP.what(k);G['spTouch_'+k]=()=>SP.touch(k);G['spIsIt_'+k]=()=>SP.isit(k)})}
 for(const k in QBANK)G[k]=()=>{const it=pick(QBANK[k]);const [q,e,ok,no,h]=it;
   const wrong=shuffle(no).slice(0,2);
   return{q,say:q.includes('_ ')?'Completa con las vocales. ¿Qué habitación es?':q.replace(/_+/g,'…'),v:e?`<div class="big">${e}</div>`:'',
@@ -1577,6 +1594,11 @@ const SUBJECTS=[
       {id:'thisis',nm:'This is my…',sb:'This is my grandad',ico:'👴',c:'#ffc83d',gens:['famSentence','famPhoto']},
       {id:'describe',nm:"He's tall, she's old",sb:'Old, young, tall, short',ico:'📏',c:'#34ad62',gens:['famDescribe']},
       {id:'keepintouch',nm:'Keep in touch',sb:'Computer, phone, tablet',ico:'📱',c:'#2f63d6',gens:['techWhat','techCousin']},
+    ]},
+    {id:'ic-special',src:'cole',nm:'Special days',sb:'School · Open Up 1',worlds:[
+      {id:'christmas',nm:'Happy Christmas',sb:'Stocking, bell, reindeer…',ico:'🎄',c:'#e8483a',gens:['spWhat_christmas','spTouch_christmas','spIsIt_christmas','spGreet']},
+      {id:'birthday',nm:'Happy Birthday',sb:'Cake, present, balloon…',ico:'🎂',c:'#ef6aa6',gens:['spWhat_birthday','spTouch_birthday','spIsIt_birthday']},
+      {id:'easter',nm:'Happy Easter',sb:'Lamb, chick, bunny…',ico:'🐣',c:'#34ad62',gens:['spWhat_easter','spTouch_easter','spIsIt_easter']},
     ]},
   ]},
   {id:'natu',nm:'Naturales',ico:'🌱',c:'#34ad62',temas:[
@@ -2000,6 +2022,7 @@ function buildVocab(){const L=[];const art=(w,es)=>ART[w]||('el '+es);
   V.toys.forEach(([w,e,es,ses])=>L.push({w,es,cat:'toys',pic:e,s:`I've got a ${w}.`,ses}));
   V.family.forEach(([w,e,es,ses])=>L.push({w,es,cat:'family',pic:e,s:`This is my ${w}.`,ses}));
   V.transport.filter(x=>x[0].includes(' ')||x[0]==='helmet').forEach(([w,e,es])=>L.push({w,es,cat:'transport',pic:e,s:`Look at the ${w}!`,ses:`¡Mira el ${es}!`}));
+  ['birthday','christmas','easter'].forEach(k=>V[k].forEach(([w,e,es])=>L.push({w,es,cat:k,pic:e,s:`Look! A ${w}!`,ses:`¡Mira! ${es[0].toUpperCase()+es.slice(1)}.`})));
   V.tech.forEach(([w,e,es])=>L.push({w,es,cat:'tech',pic:e,s:`This is my ${w}.`,ses:`${w==='tablet'?'Esta':'Este'} es mi ${es}.`}));
   V.weather.forEach(([w,e,es,s1,s2])=>L.push({w,es,cat:'weather',pic:e,s:s1,ses:s2}));
   V.emotions.forEach(([w,e,es])=>L.push({w,es,cat:'emotions',pic:e,s:`I am ${w}.`,ses:`Estoy ${es}.`}));
@@ -2030,7 +2053,7 @@ const LEVOC=LE_WORDS.map(([w,e,art,syl])=>({w,pic:e,art,syl,cat:'mplstdnf'.inclu
 /* ---------- a "pack" = language + words + texts, so the same games work for English and Lengua ---------- */
 const PACKS={
   en:{lang:'en',voc:()=>VOC.filter(v=>v.pic),label:'English',
-    cats:{weather:['WEATHER','el tiempo'],family:['FAMILY','la familia'],toys:['TOYS','los juguetes'],transport:['TRANSPORT','el transporte'],tech:['GADGETS','los aparatos'],school:['SCHOOL THINGS','el material escolar'],colours:['COLOURS','los colores'],zoo:['ANIMALS','los animales'],halloween:['HALLOWEEN','los de Halloween'],emotions:['FEELINGS','las caras'],body:['BODY','las partes del cuerpo'],numbers:['NUMBERS','los números'],actions:['ACTIONS','las acciones']},
+    cats:{weather:['WEATHER','el tiempo'],family:['FAMILY','la familia'],toys:['TOYS','los juguetes'],birthday:['BIRTHDAY THINGS','las cosas de cumpleaños'],christmas:['CHRISTMAS THINGS','las cosas de Navidad'],easter:['EASTER THINGS','las cosas de Pascua'],transport:['TRANSPORT','el transporte'],tech:['GADGETS','los aparatos'],school:['SCHOOL THINGS','el material escolar'],colours:['COLOURS','los colores'],zoo:['ANIMALS','los animales'],halloween:['HALLOWEEN','los de Halloween'],emotions:['FEELINGS','las caras'],body:['BODY','las partes del cuerpo'],numbers:['NUMBERS','los números'],actions:['ACTIONS','las acciones']},
     abc:'abcdefghiklmnoprstuwy',good:()=>GOOD_EN,
     t:{hang:'🎈 Balloon words',hangQ:['Guess the word!','Adivina la palabra: toca las letras.'],mem:'🃏 Memory',memQ:['Find the pairs!','Busca las parejas: el dibujo con su palabra.'],
        scr:'🔤 Letter mix',scrQ:['Make the word!','Ordena las letras para formar la palabra.'],lis:'👂 Listen and pop',lisQ:['Listen and pop the balloon!','Escucha la palabra y explota el globo correcto.'],
