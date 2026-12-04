@@ -254,6 +254,10 @@ body.hasnav .wrap{padding-top:calc(76px + env(safe-area-inset-top,0px))}
 .newsticker{margin:-8px 0 18px;font:700 20px var(--display);color:var(--pink)}
 .newsticker span{display:block;font-size:54px;margin-top:4px}
 .newsticker.soft{font:500 16px var(--body);color:var(--muted)}
+/* locked units */
+.locks{margin-top:14px;display:grid;gap:8px}.lockhd{margin:0;font:600 16px var(--display);color:var(--muted)}
+.ulock{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:12px 14px;border:2.5px dashed #b9c6e4;border-radius:16px;background:#f3f5fb;color:var(--muted);font:inherit;cursor:pointer}
+.ulock>span:first-child{font-size:26px}.ulock b{display:block;font:600 18px var(--display);color:var(--ink);opacity:.7}.ulock small{font-size:14px}
 /* parents' corner */
 .pcard{width:100%;max-width:560px;padding:20px 18px;margin:max(16px,3vh) auto 24px}
 .pcard h2{font:700 26px var(--display);margin:0 0 14px}.pcard h3{font:700 19px var(--display);margin:18px 0 8px}
@@ -529,6 +533,9 @@ const TABLE_SVG='<svg viewBox="0 0 64 64" width="1em" height="1em" aria-label="t
 const PARTYHAT_SVG='<svg viewBox="0 0 64 64" width="1em" height="1em" aria-label="party hat" style="vertical-align:-.12em"><path d="M32 6L14 56h36z" fill="#7a5cf0" stroke="#1d2b5a" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 22l10 6M21 36l18 8M17 48l26 6" stroke="#ffc83d" stroke-width="4"/><circle cx="32" cy="7" r="5" fill="#ef6aa6" stroke="#1d2b5a" stroke-width="2"/><path d="M12 56h40" stroke="#1d2b5a" stroke-width="4" stroke-linecap="round"/></svg>';
 const CRACKER_SVG='<svg viewBox="0 0 64 64" width="1em" height="1em" aria-label="cracker" style="vertical-align:-.12em"><g transform="rotate(-25 32 32)"><path d="M4 22l12 6v8L4 42z" fill="#ffc83d" stroke="#1d2b5a" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 22l-12 6v8l12 6z" fill="#ffc83d" stroke="#1d2b5a" stroke-width="2.5" stroke-linejoin="round"/><rect x="16" y="24" width="32" height="16" rx="4" fill="#e8483a" stroke="#1d2b5a" stroke-width="2.5"/><path d="M24 24v16M40 24v16" stroke="#ffc83d" stroke-width="3"/></g></svg>';
 const EGG_SVG='<svg viewBox="0 0 64 64" width="1em" height="1em" aria-label="Easter egg" style="vertical-align:-.12em"><path d="M32 4C18 4 10 26 10 40c0 12 10 20 22 20s22-8 22-20C54 26 46 4 32 4z" fill="#8fd3ff" stroke="#1d2b5a" stroke-width="2.5"/><path d="M12 30q5-5 10 0t10 0 10 0 10 0" stroke="#ef6aa6" stroke-width="4" fill="none"/><path d="M11 44h42" stroke="#ffc83d" stroke-width="5"/><circle cx="24" cy="18" r="3" fill="#34ad62"/><circle cx="40" cy="18" r="3" fill="#34ad62"/><circle cx="32" cy="54" r="3" fill="#7a5cf0"/></svg>';
+const GPIG_SVG='<svg viewBox="0 0 64 64" width="1em" height="1em" aria-label="guinea pig" style="vertical-align:-.12em"><ellipse cx="32" cy="38" rx="26" ry="18" fill="#c8874a" stroke="#1d2b5a" stroke-width="2.5"/><path d="M22 24c6 8 14 8 20 2l4 16-28 2z" fill="#fff"/><ellipse cx="32" cy="38" rx="26" ry="18" fill="none" stroke="#1d2b5a" stroke-width="2.5"/><circle cx="14" cy="26" r="5" fill="#e3a06a" stroke="#1d2b5a" stroke-width="2"/><circle cx="16" cy="34" r="2.6" fill="#1d2b5a"/><circle cx="8" cy="40" r="2.4" fill="#ef6aa6"/></svg>';
+const BOTTLE_SVG='<svg viewBox="0 0 64 64" width="1em" height="1em" aria-label="water bottle" style="vertical-align:-.12em"><rect x="25" y="4" width="14" height="8" rx="2" fill="#2f63d6" stroke="#1d2b5a" stroke-width="2.5"/><path d="M24 12h16l4 8v36a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V20z" fill="#8fd3ff" stroke="#1d2b5a" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 30h24v14H20z" fill="#fff" opacity=".6"/></svg>';
+const JUMPER_SVG='<svg viewBox="0 0 64 64" width="1em" height="1em" aria-label="jumper" style="vertical-align:-.12em"><path d="M22 8q10 6 20 0l14 8 6 26-10 2-2-12v28H14V32l-2 12-10-2 6-26z" fill="#ffc83d" stroke="#1d2b5a" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 54h36M24 8q8 8 16 0" stroke="#1d2b5a" stroke-width="2" fill="none"/></svg>';
 const DOLL_SVG='<svg viewBox="0 0 64 64" width="1em" height="1em" aria-label="doll" style="vertical-align:-.12em"><path d="M18 26c-4 10-2 20 2 24M46 26c4 10 2 20-2 24" stroke="#8a4b20" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="32" cy="22" r="13" fill="#ffd9b8" stroke="#1d2b5a" stroke-width="2.5"/><path d="M19 20c2-10 24-12 26 0-6-4-18-5-26 0z" fill="#8a4b20" stroke="#1d2b5a" stroke-width="2"/><circle cx="27" cy="23" r="1.8" fill="#1d2b5a"/><circle cx="37" cy="23" r="1.8" fill="#1d2b5a"/><path d="M28 29q4 3 8 0" stroke="#e8483a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M22 36h20l7 22H15z" fill="#ef6aa6" stroke="#1d2b5a" stroke-width="2.5" stroke-linejoin="round"/></svg>';
 const TABLET_SVG='<svg viewBox="0 0 64 64" width="1em" height="1em" aria-label="tablet" style="vertical-align:-.12em"><rect x="8" y="12" width="48" height="40" rx="6" fill="#2b2f3a" stroke="#1d2b5a" stroke-width="2.5"/><rect x="13" y="17" width="38" height="30" rx="2" fill="#8fd3ff"/><circle cx="24" cy="30" r="4" fill="#ffc83d"/><path d="M13 47l12-10 8 6 8-8 10 12z" fill="#34ad62"/></svg>';
 const RECORDER_SVG='<svg viewBox="0 0 64 64" width="1em" height="1em" aria-label="recorder" style="vertical-align:-.12em"><g transform="rotate(-35 32 32)"><rect x="27" y="4" width="10" height="9" rx="3" fill="#f3e3c3" stroke="#1d2b5a" stroke-width="2.5"/><rect x="28" y="12" width="8" height="40" rx="3" fill="#f3e3c3" stroke="#1d2b5a" stroke-width="2.5"/><path d="M27 51h10l3 9H24z" fill="#e7cfa0" stroke="#1d2b5a" stroke-width="2.5" stroke-linejoin="round"/><g fill="#1d2b5a"><circle cx="32" cy="20" r="1.8"/><circle cx="32" cy="26" r="1.8"/><circle cx="32" cy="32" r="1.8"/><circle cx="32" cy="38" r="1.8"/><circle cx="32" cy="44" r="1.8"/></g></g></svg>';
@@ -558,6 +565,19 @@ const V={
   toys:[['ball','⚽','pelota','Tengo una pelota.'],['doll',DOLL_SVG,'muñeca','Tengo una muñeca.'],['bike','🚲','bici','Tengo una bici.'],
     ['puzzle','🧩','puzle','Tengo un puzle.'],['scooter','🛴','patinete','Tengo un patinete.'],['car','🚗','coche','Tengo un coche.'],
     ['teddy','🧸','osito de peluche','Tengo un osito de peluche.'],['recorder',RECORDER_SVG,'flauta','Tengo una flauta.']],
+  /* ===== School · Open Up 1 · Units 3–6 (from the physical book). These units start LOCKED:
+     a parent unlocks each one when the class reaches it, and it then goes to the top. ===== */
+  pets:[['dog','🐶','perro'],['cat','🐱','gato'],['fish','🐟','pez'],['rabbit','🐰','conejo'],['hamster','🐹','hámster'],['snail','🐌','caracol'],['bird','🐦','pájaro'],['guinea pig',GPIG_SVG,'cobaya']],
+  petcare:[['fish tank','<span class="toyv">🐟<i>🫙</i></span>','pecera'],['plants','🌿','plantas'],['water','💧','agua'],['food','🥣','comida']],
+  petadj:[['noisy','📢','ruidoso'],['quiet','🤫','tranquilo'],['funny','😂','gracioso'],['boring','🥱','aburrido']],
+  bag:[['pencil','✏️','lápiz'],['pencil case','👝','estuche'],['rubber',RUBBER_SVG,'goma'],['bag','🎒','mochila'],['water bottle',BOTTLE_SVG,'botella de agua'],['tablet',TABLET_SVG,'tableta'],['book','📖','libro'],['pen','🖊️','bolígrafo']],
+  beach:[['sea','🌊','mar'],['beach','🏖️','playa'],['rubbish','🥤','basura'],['bins','🗑️','papeleras'],['plastic bottle',BOTTLE_SVG,'botella de plástico']],
+  clothes:[['T-shirt','👕','camiseta'],['hat','👒','sombrero'],['jumper',JUMPER_SVG,'jersey'],['coat','🧥','abrigo']],
+  food:[['cheese','🧀','queso'],['pizza','🍕','pizza'],['bread','🍞','pan'],['fish','🐟','pescado'],['oranges','🍊','naranjas'],['tomatoes','🍅','tomates'],['chicken','🍗','pollo'],['ice cream','🍦','helado']],
+  fruit:[['bananas','🍌','plátanos'],['strawberries','🍓','fresas'],['coconut','🥥','coco'],['melon','🍈','melón']],
+  market:[['biscuits','🍪','galletas'],['carrots','🥕','zanahorias'],['beans','🫘','judías'],['olives','🫒','aceitunas']],
+  active:[['sing','🎤','cantar'],['climb','🧗','escalar'],['dance','💃','bailar'],['ride a bike','🚴','montar en bici'],['swim','🏊','nadar'],['draw','🎨','dibujar'],['catch','🧤','atrapar'],['throw','🤾','lanzar']],
+  forest:[['mountains','⛰️','montañas'],['forest','🌲','bosque'],['lake','🏞️','lago'],['forest park','🧗‍♀️','parque de aventura']],
   /* School · Open Up 1 · special days (Happy Birthday, Happy Christmas, Happy Easter) */
   birthday:[['birthday cake','🎂','tarta de cumpleaños'],['present','🎁','regalo'],['party hat',PARTYHAT_SVG,'gorro de fiesta'],['balloon','🎈','globo'],['party bag','🛍️','bolsa de chuches'],['birthday card','💌','tarjeta de cumpleaños']],
   christmas:[['stocking','🧦','calcetín de Navidad'],['bell','🔔','campana'],['star','⭐','estrella'],['cracker',CRACKER_SVG,'petardo de Navidad'],['reindeer','🦌','reno'],['Christmas tree','🎄','árbol de Navidad']],
@@ -857,8 +877,52 @@ const G={
   toyColour(){const t=pick(V.toys.filter(x=>['ball','car','teddy','bike','scooter','puzzle'].includes(x[0])));const {ans,set}=choose(V.colours.filter(c=>c[0]!=='white'),3);
     return E(`Touch the <em>${ans[0].toUpperCase()}</em> ${t[0]}.`,`Touch the ${ans[0]} ${t[0]}.`,'',
       set.map(c=>({label:`<span class="toyc" style="background:${c[1]}">${t[1]}</span>`,value:c[0]})),ans[0],`The <b>${ans[0]}</b> ${t[0]}: <span class="toyc sm" style="background:${ans[1]}">${t[1]}</span>`,{es:`Toca el ${t[2]} de color ${ans[0].toUpperCase()} (${ans[2]}).`})},
+  /* ---------- School · Units 3–6 (locked until unlocked by a parent) ---------- */
+  /* Unit 3 · Pets */
+  petGot(){const p=pick(V.pets),n=R(1,3),pl=w=>n===1?w:(w==='fish'?'fish':w+'s');const o=pick(V.pets.filter(x=>x!==p));const m=n===3?2:n+1;
+    const s=(k,w)=>`I've got ${k===1?(/^[aeiou]/.test(w)?'an':'a'):k} ${k===1?w:(w==='fish'?'fish':w+'s')}.`;
+    return E("What do you say?","What do you say?",`<div class="big">${emo(p[1]).repeat(n)}</div>`,shuffle([[s(n,p[0]),'ok'],[s(m,p[0]),'x1'],[s(n,o[0]),'x2']]).map(x=>({label:x[0],value:x[1]})),'ok',
+      `<b>${s(n,p[0])}</b> (Tengo ${n} ${p[2]}${n>1?'s':''}.)`,{es:'¿Qué mascotas tienes? «I\'ve got…» = tengo…'})},
+  petAdj(){const p=pick(V.pets),a=pick(V.petadj);const {set}=choose(V.petadj.filter(x=>x!==a),2);
+    return E('What is it like?','What is it like?',`<div class="big"><span class="toyv">${p[1]}<i>${a[1]}</i></span></div>`,shuffle([a,...set]).map(x=>({label:`It's a ${x[0]} ${p[0]}.`,value:x[0]})),a[0],
+      `<b>It's a ${a[0]} ${p[0]}.</b> (${a[0]} = ${a[2]})`,{es:'¿Cómo es? Mira el dibujito: 📢 ruidoso, 🤫 tranquilo, 😂 gracioso, 🥱 aburrido.'})},
+  /* Unit 4 · My bag */
+  bagWhere(){const it=pick(V.bag.filter(x=>x[0]!=='bag')),pr=pick(['in','on','under']);const pos={in:'top:46%;left:50%;font-size:40px',on:'top:-6%;left:50%;font-size:44px',under:'top:104%;left:50%;font-size:44px'}[pr];
+    const v=`<div style="position:relative;width:150px;height:170px;margin:4px auto 30px"><span style="font-size:130px;line-height:1;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)">🎒</span><span style="position:absolute;${pos};transform:translate(-50%,-50%)">${emo(it[1])}</span></div>`;
+    return E(`Where's the <em>${it[0]}</em>?`,`Where's the ${it[0]}?`,v,['in','on','under'].map(x=>({label:`It's ${x} the bag.`,value:x})),pr,
+      `<b>It's ${pr} the bag.</b> (in = dentro · on = encima · under = debajo)`,{es:`¿Dónde está el/la «${it[0]}»? in = dentro, on = encima, under = debajo.`})},
+  bagBorrow(){const it=pick(V.bag.filter(x=>['pencil','pen','rubber','book','pencil case','water bottle'].includes(x[0]))),c=pick(V.colours.filter(x=>['red','blue','green','yellow','pink','orange','purple'].includes(x[0])));
+    const c2=pick(V.colours.filter(x=>x!==c&&['red','blue','green','yellow','pink','orange','purple'].includes(x[0]))),it2=pick(V.bag.filter(x=>x!==it&&['pencil','pen','rubber','book'].includes(x[0])));
+    const q=(cc,ii)=>`Can I borrow ${/^[aeiou]/.test(cc[0])?'an':'a'} ${cc[0]} ${ii[0]}, please?`;
+    return E('Ask your friend.',q(c,it),`<div class="big"><span class="toyc" style="background:${c[1]}">${it[1]}</span></div>`,shuffle([[q(c,it),'ok'],[q(c2,it),'x1'],[q(c,it2),'x2']]).map(x=>({label:x[0],value:x[1]})),'ok',
+      `<b>${q(c,it)}</b> — Yes, of course!`,{es:'Pide prestado lo que ves, con su color. «Can I borrow…?» = ¿Me dejas…?'})},
+  clothesFav(){const c=pick(V.clothes),col=pick(V.colours.filter(x=>['red','blue','green','yellow','pink','orange','purple'].includes(x[0])));const col2=pick(V.colours.filter(x=>x!==col&&['red','blue','green','yellow','pink','orange','purple'].includes(x[0])));const c2=pick(V.clothes.filter(x=>x!==c));
+    const s=(cc,kk)=>`This is my favourite ${cc[0]}! It's ${kk[0]}.`;
+    return E('What do you say?',s(c,col),`<div class="big"><span class="toyc" style="background:${col[1]}">${c[1]}</span></div>`,shuffle([[s(c,col),'ok'],[s(c,col2),'x1'],[s(c2,col),'x2']]).map(x=>({label:x[0],value:x[1]})),'ok',
+      `<b>${s(c,col)}</b>`,{es:'Es tu prenda favorita. ¿Qué es y de qué color?'})},
+  /* Unit 5 · Food */
+  foodLike(){const f=pick([...V.food,...V.fruit]),like=Math.random()<.5,o=pick([...V.food,...V.fruit].filter(x=>x!==f));
+    return E('What do you say?',like?`I like ${f[0]}.`:`I don't like ${f[0]}.`,`<div class="row"><span style="font-size:90px">${emo(f[1])}</span><span style="font-size:70px">${like?'😋':'🤢'}</span></div>`,
+      shuffle([[`I like ${f[0]}.`,'l'],[`I don't like ${f[0]}.`,'d'],[`I like ${o[0]}.`,'x']]).map(x=>({label:x[0],value:x[1]})),like?'l':'d',
+      like?`<b>I like ${f[0]}.</b> (Me gusta…)`:`<b>I don't like ${f[0]}.</b> (No me gusta…)`,{es:'¿Te gusta o no te gusta? Mira la cara: 😋 sí, 🤢 no.'})},
+  foodAsk(){const f=pick(V.fruit.concat(V.food)),yes=Math.random()<.5;
+    return E(`<em>Do you like ${f[0]}?</em>`,`Do you like ${f[0]}?`,`<div class="row"><span style="font-size:90px">${emo(f[1])}</span><span style="font-size:70px">${yes?'😋':'🤢'}</span></div>`,
+      [{label:'Yes!',value:'y'},{label:'No.',value:'n'}],yes?'y':'n',yes?'<b>Yes!</b> 😋':'<b>No.</b> 🤢',{es:`¿Te gusta «${f[0]}»? Mira la cara para contestar.`})},
+  foodDialog(){const D=[['Here you are.','Thank you.','Toma.'],['Do you like pizza?','Yes!','¿Te gusta la pizza?'],['Can I borrow your pen, please?','Yes, of course!','¿Me dejas tu boli?'],['Thank you.',"You're welcome.",'Gracias.']];
+    const i=R(0,D.length-1),d=D[i],ot=shuffle(D.filter((_,k)=>k!==i)).slice(0,2);
+    return E(`<em>${d[0]}</em><br>What do you answer?`,d[0],bigv('💬'),shuffle([[d[1],'ok'],...ot.map((o,k)=>[o[1],'x'+k])]).map(x=>({label:x[0],value:x[1]})),'ok',`${d[0]} → <b>${d[1]}</b>`,{es:`Te dicen: «${d[2]}». ¿Qué contestas?`})},
+  /* Unit 6 · Be active */
+  actCan(){const a=pick(V.active),can=Math.random()<.5,o=pick(V.active.filter(x=>x!==a));
+    return E('What do you say?',can?`I can ${a[0]}.`:`I can't ${a[0]}.`,`<div class="row"><span style="font-size:90px">${a[1]}</span><span style="font-size:60px">${can?'✅':'❌'}</span></div>`,
+      shuffle([[`I can ${a[0]}.`,'c'],[`I can't ${a[0]}.`,'n'],[`I can ${o[0]}.`,'x']]).map(x=>({label:x[0],value:x[1]})),can?'c':'n',
+      can?`<b>I can ${a[0]}.</b> (Sé ${a[2]}.)`:`<b>I can't ${a[0]}.</b> (No sé ${a[2]}.)`,{es:'¿Sabes o no sabes? ✅ = sí, ❌ = no.'})},
+  actAsk(){const a=pick(V.active),yes=Math.random()<.5;
+    return E(`<em>Can you ${a[0]}?</em>`,`Can you ${a[0]}?`,`<div class="row"><span style="font-size:90px">${a[1]}</span><span style="font-size:60px">${yes?'✅':'❌'}</span></div>`,
+      [{label:'Yes!',value:'y'},{label:'No.',value:'n'}],yes?'y':'n',yes?`<b>Yes!</b> I can ${a[0]}.`:`<b>No.</b> I can't ${a[0]}.`,{es:`¿Sabes «${a[0]}»? Mira la señal para contestar.`})},
+  actJump(){const d=pick(V.dirs);
+    return E('Jump!','Look at the arrow. Jump!',bigv(d[1]),shuffle(V.dirs).map(x=>({label:`Jump ${x[0]}!`,value:x[0]})),d[0],`<b>Jump ${d[0]}!</b> (${d[2]})`,{es:'Mira la flecha: ¿hacia dónde saltas?'})},
   /* ---------- School · Special days ---------- */
-  spWhat(k){const {ans,set}=choose(V[k]);return E("What's this?","What's this?",bigv(ans[1]),set.map(a=>({label:a[0],value:a[0]})),ans[0],`It's a <b>${ans[0]}</b> (${ans[2]}).`,{es:'¿Qué es?'})},
+  spWhat(k){const {ans,set}=choose(V[k]);const act=k==='active';return E(act?'What can you do?':"What's this?",act?'What can you do?':"What's this?",bigv(ans[1]),set.map(a=>({label:a[0],value:a[0]})),ans[0],`<b>${ans[0]}</b> = ${ans[2]}.`,{es:act?'¿Qué acción es?':'¿Qué es?'})},
   spTouch(k){const {ans,set}=choose(V[k],4);return E(`Touch the <em>${ans[0].toUpperCase()}</em>.`,`Touch the ${ans[0]}.`,'',set.map(a=>({label:emo(a[1]),value:a[0]})),ans[0],`The <b>${ans[0]}</b> = ${ans[2]}.`,{es:`Toca: ${ans[0].toUpperCase()}.`})},
   spIsIt(k){const L=V[k],t=pick(L),yes=Math.random()<.5,asked=yes?t:pick(L.filter(x=>x!==t));
     return E(`Look! Is it a <em>${asked[0]}</em>?`,`Is it a ${asked[0]}?`,bigv(t[1]),[{label:'Yes, it is.',value:'y'},{label:"No, it isn't.",value:'n'}],yes?'y':'n',
@@ -1321,7 +1385,7 @@ const WHY_Q={ // option meaning depends on the question
  'Dentro':'Dentro es bajo techo, entre las paredes del cole.','Fuera':'Fuera es al aire libre, sin techo.','No':'La fruta viene del campo y la tocan muchas manos.',
 };
 {const SP={what:G.spWhat,touch:G.spTouch,isit:G.spIsIt};delete G.spWhat;delete G.spTouch;delete G.spIsIt;
-  ['birthday','christmas','easter'].forEach(k=>{G['spWhat_'+k]=()=>SP.what(k);G['spTouch_'+k]=()=>SP.touch(k);G['spIsIt_'+k]=()=>SP.isit(k)})}
+  ['birthday','christmas','easter','pets','petcare','bag','beach','clothes','food','fruit','market','active','forest'].forEach(k=>{G['spWhat_'+k]=()=>SP.what(k);G['spTouch_'+k]=()=>SP.touch(k);G['spIsIt_'+k]=()=>SP.isit(k)})}
 for(const k in QBANK)G[k]=()=>{const it=pick(QBANK[k]);const [q,e,ok,no,h]=it;
   const wrong=shuffle(no).slice(0,2);
   return{q,say:q.includes('_ ')?'Completa con las vocales. ¿Qué habitación es?':q.replace(/_+/g,'…'),v:e?`<div class="big">${e}</div>`:'',
@@ -1595,6 +1659,31 @@ const SUBJECTS=[
       {id:'describe',nm:"He's tall, she's old",sb:'Old, young, tall, short',ico:'📏',c:'#34ad62',gens:['famDescribe']},
       {id:'keepintouch',nm:'Keep in touch',sb:'Computer, phone, tablet',ico:'📱',c:'#2f63d6',gens:['techWhat','techCousin']},
     ]},
+    {id:'ic-u3',src:'cole',lock:true,nm:'Unit 3 · Pets',sb:'School · Open Up 1',worlds:[
+      {id:'pets',nm:'Pets',sb:'Dog, rabbit, hamster, guinea pig…',ico:'🐹',c:'#34ad62',gens:['spWhat_pets','spTouch_pets','spIsIt_pets']},
+      {id:'ivegot',nm:"I've got a dog",sb:"I've got 3 hamsters",ico:'🐶',c:'#ffc83d',gens:['petGot']},
+      {id:'smallpets',nm:'Small pets',sb:'Fish tank, plants, water, food',ico:'🐟',c:'#2f63d6',gens:['spWhat_petcare','spTouch_petcare']},
+      {id:'boringfish',nm:'The boring fish',sb:'Noisy, quiet, funny, boring',ico:'🥱',c:'#7a5cf0',gens:['petAdj']},
+    ]},
+    {id:'ic-u4',src:'cole',lock:true,nm:'Unit 4 · My bag',sb:'School · Open Up 1',worlds:[
+      {id:'mybag',nm:'My bag',sb:'Water bottle, pencil case…',ico:'🎒',c:'#e8483a',gens:['spTouch_bag','spIsIt_bag']},
+      {id:'where',nm:"Where's the pen?",sb:'In, on, under the bag',ico:'❓',c:'#2f63d6',gens:['bagWhere']},
+      {id:'borrow',nm:'Can I borrow…?',sb:'A red pencil, please',ico:'🙏',c:'#ef6aa6',gens:['bagBorrow']},
+      {id:'beaches',nm:'Clean beaches',sb:'Sea, beach, rubbish, bins',ico:'🏖️',c:'#34ad62',gens:['spWhat_beach','spTouch_beach']},
+      {id:'clothes',nm:"Pete's favourite hat",sb:'T-shirt, hat, jumper, coat',ico:'👒',c:'#ffc83d',gens:['spWhat_clothes','clothesFav']},
+    ]},
+    {id:'ic-u5',src:'cole',lock:true,nm:'Unit 5 · Food',sb:'School · Open Up 1',worlds:[
+      {id:'food',nm:'Food',sb:'Cheese, pizza, bread, chicken…',ico:'🍕',c:'#e8483a',gens:['spWhat_food','spTouch_food']},
+      {id:'ilike',nm:'I like pizza',sb:"I like… I don't like…",ico:'😋',c:'#ffc83d',gens:['foodLike','foodAsk','foodDialog']},
+      {id:'market',nm:'Moroccan market',sb:'Biscuits, carrots, beans, olives',ico:'🫒',c:'#34ad62',gens:['spWhat_market','spTouch_market']},
+      {id:'parrot',nm:'The parrot party',sb:'Bananas, strawberries, coconut, melon',ico:'🦜',c:'#ef6aa6',gens:['spWhat_fruit','spTouch_fruit']},
+    ]},
+    {id:'ic-u6',src:'cole',lock:true,nm:'Unit 6 · Be active',sb:'School · Open Up 1',worlds:[
+      {id:'active',nm:'Be active',sb:'Sing, climb, swim, catch…',ico:'🧗',c:'#2f63d6',gens:['spWhat_active','spTouch_active']},
+      {id:'ican',nm:'I can swim',sb:"I can… I can't… Can you…?",ico:'✅',c:'#34ad62',gens:['actCan','actAsk']},
+      {id:'forestpark',nm:'A forest park',sb:'Mountains, forest, lake',ico:'🌲',c:'#7a5cf0',gens:['spWhat_forest','spTouch_forest']},
+      {id:'letsdance',nm:"Let's dance!",sb:'Jump up, down, left, right',ico:'💃',c:'#ef6aa6',gens:['actJump']},
+    ]},
     {id:'ic-special',src:'cole',nm:'Special days',sb:'School · Open Up 1',worlds:[
       {id:'christmas',nm:'Happy Christmas',sb:'Stocking, bell, reindeer…',ico:'🎄',c:'#e8483a',gens:['spWhat_christmas','spTouch_christmas','spIsIt_christmas','spGreet']},
       {id:'birthday',nm:'Happy Birthday',sb:'Cake, present, balloon…',ico:'🎂',c:'#ef6aa6',gens:['spWhat_birthday','spTouch_birthday','spIsIt_birthday']},
@@ -1677,6 +1766,12 @@ function show(id){screen=id;['welcome','home','subject','game','arcade','album',
   updateFailCount();window.scrollTo(0,0);}
 function updateFailCount(){const n=failed.length;const c=$('failcnt');c.hidden=!n;c.textContent=n;}
 
+/* locked units: they stay at the bottom with a 🔒 until a parent unlocks them; once unlocked they count as the newest unit */
+let UNL=store.get('unlocked',{});
+function applyLocks(){SUBJECTS.forEach(s=>{const all=s.allTemas=s.allTemas||s.temas.slice();
+  s.temas=[...all.filter(t=>!t.lock),...all.filter(t=>t.lock&&UNL[t.id]).sort((a,b)=>UNL[a.id]-UNL[b.id])];s.locked=all.filter(t=>t.lock&&!UNL[t.id]);})}
+applyLocks();
+const LOCKV={pets:'ic-u3',petcare:'ic-u3',petadj:'ic-u3',bag:'ic-u4',beach:'ic-u4',clothes:'ic-u4',food:'ic-u5',fruit:'ic-u5',market:'ic-u5',active:'ic-u6',forest:'ic-u6'};
 const temaHasContent=t=>t.worlds&&t.worlds.length;
 function visibleTemas(s){return s.temas.filter(t=>!s.sources||cfg.src==='all'||t.src===cfg.src)}
 function worldsOf(temas){return temas.flatMap(t=>t.worlds.map(w=>({t,w})))}
@@ -1724,6 +1819,8 @@ function renderSubject(id){
           <span class="wbest">${b!=null?'⭐'+b:''}</span></button>`}).join('')+`</div>`+
 `</details>`;
   });
+  const lk=(s.locked||[]).filter(t=>!s.sources||cfg.src==='all'||t.src===cfg.src);
+  if(lk.length)h+=`<div class="locks"><p class="lockhd">${s.lang==='en'?'🔒 Coming soon':'🔒 Próximamente'}</p>`+lk.map(t=>`<button class="ulock" type="button" data-lock="${t.id}"><span>🔒</span><span class="uhead"><b>${t.nm}</b><small>${t.sb} · ${s.lang==='en'?'Ask a grown-up to unlock it':'Pide a un adulto que la desbloquee'}</small></span></button>`).join('')+`</div>`;
   $('temas').innerHTML=h;show('subject');
 }
 
@@ -1964,9 +2061,17 @@ function renderAlbum(){const a=albumState();
 function renderAlbumCard(){const a=albumState();
   $('albumcard').innerHTML=`<span aria-hidden="true">📒</span><div><div>Mi álbum ${a.cur+1} · ${a.album.nm}${a.done?` · 🏆×${a.done}`:''}</div><small>${a.own} de ${PER_ALBUM} · ${a.album.st.slice(Math.max(0,a.own-5),a.own).join(' ')||'¡Gana estrellas para conseguir pegatinas!'}</small></div>`}
 
+/* ---- unlocking a unit (needs the grown-up gate) ---- */
+function askUnlock(id){const t=SUBJECTS.flatMap(s=>s.allTemas).find(x=>x.id===id);if(!t)return;pendingUnlock=id;openGate();
+  $('pgateq').textContent=`Para desbloquear «${t.nm}», mamá o papá: ¿cuánto es ${gateQ[0]} × ${gateQ[1]}?`}
+function doUnlock(){UNL[pendingUnlock]=Date.now();store.set('unlocked',UNL);const id=pendingUnlock;pendingUnlock=null;applyLocks();VOC=buildVocab();
+  const o=store.get('openUnits',{});o[id]=true;store.set('openUnits',o);$('parent').hidden=true;renderSubject(curSubj.id);}
+function relock(id){delete UNL[id];store.set('unlocked',UNL);applyLocks();VOC=buildVocab();renderParent()}
 /* ---- parents' corner ---- */
 const GATE=[[6,7],[7,8],[8,9],[6,8],[7,9],[9,6]];let gateQ=null;
-function openParent(){$('settings').hidden=true;gateQ=pick(GATE);$('pgateq').textContent=`Para mamá o papá: ¿cuánto es ${gateQ[0]} × ${gateQ[1]}?`;$('pgatein').value='';$('pgate').hidden=false;$('pbody').hidden=true;$('parent').hidden=false;}
+let pendingUnlock=null;
+function openParent(){pendingUnlock=null;openGate()}
+function openGate(){$('settings').hidden=true;gateQ=pick(GATE);$('pgateq').textContent=`Para mamá o papá: ¿cuánto es ${gateQ[0]} × ${gateQ[1]}?`;$('pgatein').value='';$('pgate').hidden=false;$('pbody').hidden=true;$('parent').hidden=false;}
 function renderParent(){$('pgate').hidden=true;$('pbody').hidden=false;
   const ws=Object.entries(stats.w);const tot=ws.reduce((a,[k,e])=>a+e.n,0),ok=ws.reduce((a,[k,e])=>a+e.ok,0);
   const who=NAME()||'la peque';
@@ -1985,9 +2090,12 @@ function renderParent(){$('pgate').hidden=true;$('pbody').hidden=false;
     if(stats.recent.length)h+=`<h3>❌ Últimos fallos</h3><ul class="precent">${stats.recent.slice(0,12).map(f=>`<li><small>${new Date(f.d).toLocaleDateString('es-ES',{day:'numeric',month:'short'})} · ${f.k}</small><span class="pq">${f.full||f.q}</span>
       <span class="pans">${f.bad?`<span class="pbad">Puso: <b>${f.bad}</b> ✗</span>`:''}<span class="pgood">Era: <b>${f.ok||f.pic||f.a}</b> ✓</span></span></li>`).join('')}</ul>`;
   }
+  const ul=SUBJECTS.flatMap(s=>s.allTemas.filter(t=>t.lock&&UNL[t.id]).map(t=>[s,t]));
+  if(ul.length)h+=`<h3>🔓 Unidades desbloqueadas</h3><p class="pnote">Si alguna se desbloqueó sin querer, puedes volver a bloquearla.</p>`+ul.map(([s,t])=>`<div class="prow"><span>${s.nm} · ${t.nm}</span><button class="btn" type="button" data-relock="${t.id}" style="padding:6px 12px;font-size:15px">🔒 Bloquear</button></div>`).join('');
   h+=`<div class="endbtns"><button class="btn" type="button" id="preset">🗑️ Borrar datos</button><button class="btn yellow" type="button" id="pclose2">Cerrar</button></div>`;
   $('pbody').innerHTML=h;
   $('pclose2').onclick=()=>{$('parent').hidden=true};
+  $('pbody').querySelectorAll('[data-relock]').forEach(b=>b.onclick=()=>relock(b.dataset.relock));
   $('preset').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){stats={w:{},recent:[]};store.set('stats',stats);renderParent()}else{b.dataset.sure='1';b.textContent='¿Seguro? Toca otra vez'}};
 }
 
@@ -2031,8 +2139,9 @@ function buildVocab(){const L=[];const art=(w,es)=>ART[w]||('el '+es);
   V.dirs.forEach(([w,e,es])=>L.push({w,es,cat:'dirs',pic:e,s:`Go ${w}!`,ses:`¡Ve hacia ${es}!`}));
   V.numbers.forEach((w,n)=>{if(n)L.push({w,es:String(n),cat:'numbers',pic:`<span class="npic">${n}</span>`,s:`I can count to ${w}!`,ses:`¡Sé contar hasta el ${n}!`})});
   V.days.forEach((w,i)=>L.push({w,es:V.daysEs[i],cat:'days',pic:null,s:`Today is ${w}.`,ses:`Hoy es ${V.daysEs[i]}.`}));
+  Object.entries(LOCKV).forEach(([k,u])=>{if(!UNL[u]||k==='petadj')return;V[k].forEach(([w,e,es])=>{if(!L.some(x=>x.w===w))L.push({w,es,cat:k,pic:e,s:k==='active'?`I can ${w}!`:`Look! ${w}!`,ses:k==='active'?`¡Sé ${es}!`:`¡Mira! ${es[0].toUpperCase()+es.slice(1)}.`})})});
   return L;}
-const VOC=buildVocab();
+let VOC=buildVocab();
 const pic=(v,cls='')=>`<span class="vpic ${cls}">${v.pic}</span>`;
 
 /* ---------- Spanish word list for the Lengua games (add new words here) ---------- */
@@ -2053,7 +2162,7 @@ const LEVOC=LE_WORDS.map(([w,e,art,syl])=>({w,pic:e,art,syl,cat:'mplstdnf'.inclu
 /* ---------- a "pack" = language + words + texts, so the same games work for English and Lengua ---------- */
 const PACKS={
   en:{lang:'en',voc:()=>VOC.filter(v=>v.pic),label:'English',
-    cats:{weather:['WEATHER','el tiempo'],family:['FAMILY','la familia'],toys:['TOYS','los juguetes'],birthday:['BIRTHDAY THINGS','las cosas de cumpleaños'],christmas:['CHRISTMAS THINGS','las cosas de Navidad'],easter:['EASTER THINGS','las cosas de Pascua'],transport:['TRANSPORT','el transporte'],tech:['GADGETS','los aparatos'],school:['SCHOOL THINGS','el material escolar'],colours:['COLOURS','los colores'],zoo:['ANIMALS','los animales'],halloween:['HALLOWEEN','los de Halloween'],emotions:['FEELINGS','las caras'],body:['BODY','las partes del cuerpo'],numbers:['NUMBERS','los números'],actions:['ACTIONS','las acciones']},
+    cats:{weather:['WEATHER','el tiempo'],family:['FAMILY','la familia'],toys:['TOYS','los juguetes'],pets:['PETS','las mascotas'],petcare:['PET THINGS','las cosas de las mascotas'],bag:['BAG THINGS','las cosas de la mochila'],beach:['BEACH WORDS','la playa'],clothes:['CLOTHES','la ropa'],food:['FOOD','la comida'],fruit:['FRUIT','la fruta'],market:['MARKET FOOD','la comida del mercado'],active:['ACTIONS','las acciones'],forest:['NATURE','la naturaleza'],birthday:['BIRTHDAY THINGS','las cosas de cumpleaños'],christmas:['CHRISTMAS THINGS','las cosas de Navidad'],easter:['EASTER THINGS','las cosas de Pascua'],transport:['TRANSPORT','el transporte'],tech:['GADGETS','los aparatos'],school:['SCHOOL THINGS','el material escolar'],colours:['COLOURS','los colores'],zoo:['ANIMALS','los animales'],halloween:['HALLOWEEN','los de Halloween'],emotions:['FEELINGS','las caras'],body:['BODY','las partes del cuerpo'],numbers:['NUMBERS','los números'],actions:['ACTIONS','las acciones']},
     abc:'abcdefghiklmnoprstuwy',good:()=>GOOD_EN,
     t:{hang:'🎈 Balloon words',hangQ:['Guess the word!','Adivina la palabra: toca las letras.'],mem:'🃏 Memory',memQ:['Find the pairs!','Busca las parejas: el dibujo con su palabra.'],
        scr:'🔤 Letter mix',scrQ:['Make the word!','Ordena las letras para formar la palabra.'],lis:'👂 Listen and pop',lisQ:['Listen and pop the balloon!','Escucha la palabra y explota el globo correcto.'],
@@ -2271,7 +2380,7 @@ function listen(){if(!SR)return;
 
 /* ================= events ================= */
 $('subjects').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b&&!b.classList.contains('soon'))renderSubject(b.dataset.s)});
-$('temas').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b&&b.closest('summary'))e.preventDefault();if(b)playWorld(b.dataset.t,b.dataset.w)});
+$('temas').addEventListener('click',e=>{const lb=e.target.closest('[data-lock]');if(lb)return askUnlock(lb.dataset.lock);const b=e.target.closest('[data-w]');if(b&&b.closest('summary'))e.preventDefault();if(b)playWorld(b.dataset.t,b.dataset.w)});
 /* tapping the subject icon opens all units, or closes them all if they are all open */
 $('sbadge').addEventListener('click',()=>{const ds=[...document.querySelectorAll('#temas details.unit')];if(!ds.length)return;
   const openAll=ds.some(d=>!d.open);const o=store.get('openUnits',{});ds.forEach(d=>{d.open=openAll;o[d.dataset.u]=openAll});store.set('openUnits',o);tone([[openAll?660:440,.08]]);});
@@ -2286,7 +2395,7 @@ $('albumcard').addEventListener('click',renderAlbum);
 $('openparent').addEventListener('click',openParent);
 $('pclose').addEventListener('click',()=>{$('parent').hidden=true});
 $('parent').addEventListener('click',e=>{if(e.target===$('parent'))$('parent').hidden=true});
-$('pgate').addEventListener('submit',e=>{e.preventDefault();if(+$('pgatein').value===gateQ[0]*gateQ[1]){$('pgatemsg').textContent='';renderParent()}else $('pgatemsg').textContent='Esa no es. Prueba otra vez.'});
+$('pgate').addEventListener('submit',e=>{e.preventDefault();if(+$('pgatein').value===gateQ[0]*gateQ[1]){$('pgatemsg').textContent='';if(pendingUnlock)doUnlock();else renderParent()}else $('pgatemsg').textContent='Esa no es. Prueba otra vez.'});
 $('aback').addEventListener('click',()=>{stopArcade();leave()});
 $('avoice').addEventListener('click',()=>{if(AR&&AR.q)speak([[AR.q.say,PK.lang]],true)});
 $('aes').addEventListener('click',()=>{if(!AR||!AR.q||!AR.q.es)return;$('aqes').hidden=false;speak([[AR.q.es,'es']],true)});
