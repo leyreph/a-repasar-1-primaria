@@ -1391,6 +1391,96 @@ for(const k in QBANK)G[k]=()=>{const it=pick(QBANK[k]);const [q,e,ok,no,h]=it;
   return{q,say:q.includes('_ ')?'Completa con las vocales. ¿Qué habitación es?':q.replace(/_+/g,'…'),v:e?`<div class="big">${e}</div>`:'',
     o:shuffle([ok,...wrong]).map(x=>({label:x,value:x,why:x===ok?'':(WHY_Q[x]||WHY[x]||'')})),a:ok,h,wide:[ok,...wrong].some(x=>x.length>16)}};
 
+/* ================= LENGUA · Unidades 4–9 (from the digital book). They start LOCKED. =================
+   LBANK items: [question, picture, word-with-gap (or ''), right answer, wrong answers, hint] */
+const SP_=(w,e,ok,no,h)=>['¿Qué falta?',e,w.replace('_','<b>__</b>'),ok,no,h];
+const ESC_=(e,ok,no,h)=>['¿Cuál está bien escrita?',e,'',ok,no,h];
+const LBANK={
+  /* U4 · R fuerte y suave, C/QU, H, G, emociones, rimas */
+  l4R:[['ratón','🐭','f'],['perro','🐶','f'],['torre','🗼','f'],['rosa','🌹','f'],['rana','🐸','f'],['regalo','🎁','f'],['tierra','🌍','f'],['rueda','🛞','f'],['gorro','🧢','f'],
+       ['pera','🍐','s'],['loro','🦜','s'],['corona','👑','s'],['pájaro','🐦','s'],['mariposa','🦋','s'],['cara','🙂','s'],['oro','🪙','s']].map(([w,e,k])=>[`¿Cómo suena la R en «${w}»?`,e,w,k==='f'?'R fuerte':'R suave',[k==='f'?'R suave':'R fuerte'],
+       k==='f'?`En <b>${w}</b> la R suena <b>fuerte</b>: al principio de la palabra o con rr.`:`En <b>${w}</b> la R suena <b>suave</b>: va sola entre vocales.`]),
+  l4RR:[['pe_o','🐶','rr'],['pe_a','🍐','r'],['go_o','🧢','rr'],['to_e','🗼','rr'],['lo_o','🦜','r'],['co_ona','👑','r'],['ca_o','🚗','rr'],['ce_o','0️⃣','r'],['pe_ito','🐕','rr'],['ma_ipo_a','🦋','r'],['tie_a','🌍','rr'],['gui_a','🎸','rr']]
+       .map(([w,e,ok])=>SP_(w.replace('_ipo_a','_iposa'),e,ok,[ok==='r'?'rr':'r'],ok==='rr'?'Entre vocales, para que suene <b>fuerte</b>, se escribe <b>rr</b>.':'Entre vocales, la <b>r</b> sola suena <b>suave</b>.')),
+  l4CQ:[['_eso','🧀','qu'],['_asa','🏠','c'],['_ohete','🚀','c'],['mos_ito','🦟','qu'],['_uchara','🥄','c'],['ra_eta','🎾','qu'],['pa_ete','📦','qu'],['_aracol','🐌','c'],['_ubo','🪣','c'],['bos_e','🌲','qu'],['_oco','🥥','c']]
+       .map(([w,e,ok])=>SP_(w,e,ok,[ok==='c'?'qu':'c','k'],'Delante de <b>e, i</b> se escribe <b>qu</b> (queso, mosquito). Delante de <b>a, o, u</b> se escribe <b>c</b> (casa, cohete, cubo).')),
+  l4H:[['helado','🍦',['elado','jelado']],['huevo','🥚',['uevo','güevo']],['hueso','🦴',['ueso','güeso']],['hormiga','🐜',['ormiga','jormiga']],['hoja','🍃',['oja','hoga']],['hilo','🧵',['ilo','jilo']],
+       ['hada','🧚',['ada','jada']],['hielo','🧊',['ielo','yelo']],['hipopótamo','🦛',['ipopótamo','jipopótamo']],['humo','💨',['umo','jumo']],['hospital','🏥',['ospital','jospital']]]
+       .map(([ok,e,no])=>ESC_(e,ok,no,`Se escribe <b>${ok}</b>. ¡La <b>h</b> no suena, pero se escribe!`)),
+  l4G:[['_ato','🐱','ga',['ja','gue']],['_ota','💧','go',['jo','gue']],['_itarra','🎸','gui',['gi','ji']],['ju_ete','🧸','gue',['ge','je']],['_isantes','🫛','gui',['gi','ji']],['pin_ino','🐧','güi',['gui','gi']],
+       ['_afas','👓','ga',['ja','gua']],['_orra','🧢','go',['jo','gue']],['hambur_esa','🍔','gue',['ge','je']],['tortu_a','🐢','ga',['ja','gue']],['_usano','🐛','gu',['ju','gü']],['_ante','🧤','guan',['gan','jan']]]
+       .map(([w,e,ok,no])=>SP_(w,e,ok,no,ok==='güi'?'Cuando la <b>u</b> suena en gue, gui, se pone <b>ü</b>: pin<b>güi</b>no.':`Es <b>${w.replace('_',ok)}</b>. Para que suene «gue, gui» se escribe <b>gue, gui</b>.`)),
+  l4Emo:[['😨','asustado'],['😠','enfadado'],['😄','feliz'],['😊','contento'],['😌','tranquilo'],['😢','triste']].map(([e,ok],i,a)=>['¿Cómo se siente?',e,'',ok,a.filter(x=>x[1]!==ok&&!(ok==='feliz'&&x[1]==='contento')&&!(ok==='contento'&&x[1]==='feliz')).map(x=>x[1]),`Se siente <b>${ok}</b>.`]),
+  l4Rima:[['luna','cuna',['sol','mesa']],['ratón','pimentón',['gato','mesa']],['gato','pato',['perro','luna']],['bien','cien',['pato','sol']],['jilguero','carnero',['ratón','casa']],['tesoro','loro',['luna','gato']],
+       ['canción','camión',['casa','perro']],['lunera','espera',['tesoro','gato']],['casa','pasa',['coche','sol']],['flor','sol',['mesa','pato']]]
+       .map(([w,ok,no])=>[`¿Qué palabra acaba igual que «${w}»?`,'🎶','',ok,no,`<b>${w}</b> y <b>${ok}</b> riman: acaban igual.`]),
+  /* U5 · Z/CE-CI, B, Y, LL, J/G, comida */
+  l5Z:[['_apato','👟','za',['sa','ce']],['_umo','🧃','zu',['su','cu']],['_ebra','🦓','ce',['se','ze']],['ta_a','☕','za',['sa','ce']],['_ielo','🌤️','ci',['si','zi']],['_ebolla','🧅','ce',['se','ze']],
+       ['_isne','🦢','ci',['si','zi']],['eri_o','🦔','zo',['so','co']],['_orro','🦊','zo',['so','co']],['_anahoria','🥕','za',['sa','ca']],['bra_o','💪','zo',['so','co']],['_ine','🎬','ci',['si','zi']]]
+       .map(([w,e,ok,no])=>SP_(w,e,ok,no,'El sonido Z: <b>za, zo, zu</b> con z y <b>ce, ci</b> con c.')),
+  l5B:[['burro','🫏',['vurro','burrro']],['barco','⛵',['varco','barko']],['ballena','🐋',['vallena','ballenna']],['banana','🍌',['vanana','bananna']],['bebé','👶',['vevé','bevé']],['bici','🚲',['vici','biçi']],
+       ['búho','🦉',['vúho','búo']],['bandera','🚩',['vandera','bantera']],['botella','🍾',['votella','boteya']],['barba','🧔',['varba','barva']]].map(([ok,e,no])=>ESC_(e,ok,no,`Se escribe <b>${ok}</b>, con <b>b</b>.`)),
+  l5YLL:[['yate','🛥️',['llate','iate']],['yoyó','🪀',['lloyó','ioió']],['joya','💍',['jolla','joia']],['payaso','🤡',['pallaso','paiaso']],['playa','🏖️',['plalla','plaia']],
+       ['llave','🔑',['yave','lave']],['lluvia','🌧️',['yuvia','luvia']],['pollito','🐥',['poyito','polito']],['silla','🪑',['siya','sila']],['estrella','⭐',['estreya','estrela']],['gallina','🐔',['gayina','galina']],['caballo','🐴',['cabayo','cabalo']]]
+       .map(([ok,e,no])=>ESC_(e,ok,no,`Se escribe <b>${ok}</b>.`)),
+  l5J:[['gelatina','🍮',['jelatina','guelatina']],['tijeras','✂️',['tigeras','tiyeras']],['girasol','🌻',['jirasol','guirasol']],['gigante','🧌',['jijante','guigante']],['jirafa','🦒',['girafa','guirafa']],
+       ['ángel','👼',['ánjel','ánguel']],['magia','🪄',['majia','maguia']],['jinete','🏇',['ginete','guinete']],['conejo','🐰',['conego','coneyo']],['naranja','🍊',['naranga','naranya']],['abeja','🐝',['abega','abella']]]
+       .map(([ok,e,no])=>ESC_(e,ok,no,`Se escribe <b>${ok}</b>. Delante de e, i el sonido J a veces va con <b>g</b> y a veces con <b>j</b>.`)),
+  l5Comida:[['🥩','carne'],['🥦','verdura'],['🐟','pescado'],['🍚','arroz'],['🧀','queso'],['🥚','huevo'],['🍎','fruta']].map(([e,ok],i,a)=>['¿Qué comida es?',e,'',ok,a.filter(x=>x[1]!==ok).map(x=>x[1]),`Es <b>${ok}</b>.`]),
+  /* U6 · X, K, W, grupos (br, cr, cl, fr, fl, dr…), cómo son, signos */
+  l6Grupo:[['_azo','💪','bra',['bla','pra']],['li_o','📖','bro',['blo','bo']],['so_e','✉️','bre',['ble','be']],['bici_eta','🚲','cle',['cre','ce']],['_esa','🍓','fre',['fle','fe']],['_echa','🏹','fle',['fre','fe']],
+       ['_uta','🍎','fru',['flu','fu']],['_agón','🐉','dra',['bra','da']],['la_illo','🧱','dri',['bri','di']],['_en','🚂','tre',['tle','te']],['_ato','🍽️','pla',['pra','pa']],['_obo','🎈','glo',['gro','go']],
+       ['_illo','🦗','gri',['gli','gi']],['_ocodrilo','🐊','cro',['clo','co']],['_ema','🧴','cre',['cle','ce']],['_ume','🪶','plu',['pru','pu']]]
+       .map(([w,e,ok,no])=>SP_(w,e,ok,no,`Es <b>${w.replace('_',ok)}</b>.`)),
+  l6XKW:[['saxofón','🎷',['sasofón','sacsofón']],['taxi','🚕',['tasi','tacsi']],['boxeo','🥊',['bosseo','boceo']],['extintor','🧯',['estintor','ecstintor']],['kiwi','🥝',['quiwi','kigüi']],['wifi','📶',['güifi','uifi']],['waterpolo','🤽',['guaterpolo','uaterpolo']],['kilo','⚖️',['quilo','cilo']]]
+       .map(([ok,e,no])=>ESC_(e,ok,no,`Se escribe <b>${ok}</b>.`)),
+  l6Como:[['¿Cómo es el elefante?','🐘','enorme',['pequeño','veloz']],['¿Cómo es el guepardo?','🐆','veloz',['lento','pequeño']],['¿Cómo es la tortuga?','🐢','lenta',['veloz','enorme']],['¿Cómo es la hormiga?','🐜','pequeña',['enorme','gigante']],
+       ['¿Cómo es la nieve?','❄️','fría',['caliente','oscura']],['¿Cómo es el fuego?','🔥','caliente',['frío','mojado']],['¿Cómo es la pluma?','🪶','ligera',['pesada','dura']],['¿Cómo es la piedra?','🪨','dura',['blanda','ligera']],
+       ['¿Cómo es la bandera pirata?','🏴‍☠️','blanca y negra',['roja y verde','azul y amarilla']],['¿Qué palabra explica cómo es algo?','🔎','grande',['basura','conducir']],['¿Qué palabra explica cómo es algo?','🔎','verde',['carga','pescar']],['¿Qué palabra explica cómo es algo?','🔎','pesado',['conducir','casa']]]
+       .map(([q,e,ok,no])=>[q,e,'',ok,no,`Es <b>${ok}</b>.`]),
+  l6Signos:[['_Cómo te llamas_','¿ ?'],['_Dónde está el tesoro_','¿ ?'],['_Cuántos años tienes_','¿ ?'],['_Qué hora es_','¿ ?'],['_Puedes ayudarme_','¿ ?'],
+       ['_Qué bonito_','¡ !'],['_Cuidado_','¡ !'],['_Hola, Daniela_','¡ !'],['_Qué miedo_','¡ !'],['_Feliz cumpleaños_','¡ !']]
+       .map(([s,ok])=>['¿Qué signos van?','💬',s.replace(/_/g,'<b>_</b>'),ok,[ok==='¿ ?'?'¡ !':'¿ ?','.'],ok==='¿ ?'?'Es una <b>pregunta</b>: va entre <b>¿ ?</b>':'Es una <b>exclamación</b>: se dice con fuerza, entre <b>¡ !</b>']),
+  /* U7 · La cigarra y la hormiga: mayúscula y punto, familias, profesiones, ¿cómo están? */
+  l7Mayus:['El concierto es un éxito.','Todos cantan y bailan.','La hormiga trabaja mucho.','La cigarra toca la guitarra.','Había una vez una hormiga.','Llegó el invierno.']
+       .map(s=>['¿Cuál está bien escrita?','✍️','',s,[s[0].toLowerCase()+s.slice(1),s.slice(0,-1)],'La primera letra va en <b>mayúscula</b> y al final se pone <b>punto</b>.']),
+  l7Familia:[['hormiga','hormiguero',['hogar','hoja']],['hormiga','hormiguita',['hormona','hora']],['flor','florero',['flecha','fresa']],['pan','panadero',['pantalón','pato']],['mar','marinero',['marrón','martes']],
+       ['zapato','zapatería',['pato','zanahoria']],['libro','librería',['lirio','lobo']],['leche','lechero',['luna','lecho']],['pez','pecera',['pera','perro']],['fruta','frutería',['fresa','frontera']]]
+       .map(([w,ok,no])=>[`¿Qué palabra es de la familia de «${w}»?`,'👨‍👩‍👧','',ok,no,`<b>${ok}</b> viene de <b>${w}</b>: son de la misma familia.`]),
+  l7Quien:[['¿Quién toca un instrumento?','🎻','el músico'],['¿Quién canta en los escenarios?','🎤','la cantante'],['¿Quién cultiva frutas y verduras?','🧑‍🌾','la agricultora'],['¿Quién construye casas?','👷','la obrera'],
+       ['¿Quién cura a los enfermos?','🩺','la médica'],['¿Quién apaga los fuegos?','🚒','el bombero'],['¿Quién conduce el taxi?','🚕','el taxista'],['¿Quién investiga en el laboratorio?','🔬','la científica'],['¿Quién hace el pan?','🥖','el panadero']]
+       .map(([q,e,ok],i,a)=>[q,e,'',ok,a.filter(x=>x[2]!==ok).map(x=>x[2]),`Lo hace <b>${ok}</b>.`]),
+  l7Estan:[['¿Cómo está el vaso?','🥛','lleno',['vacío','roto']],['¿Cómo está el niño?','😠','enfadado',['contento','dormido']],['¿Cómo está la hormiga? Trabaja sin parar.','🐜','atareada',['relajada','dormida']],
+       ['¿Cómo está la cigarra? Descansa y canta.','🦗','relajada',['atareada','enfadada']],['¿Cómo está el cielo?','☀️','despejado',['nublado','lluvioso']],['¿Cómo está el cielo?','🌧️','lluvioso',['despejado','soleado']],
+       ['¿Cómo está el bebé?','😴','dormido',['despierto','enfadado']],['¿Cómo está el plato?','🍽️','vacío',['lleno','roto']]].map(([q,e,ok,no])=>[q,e,'',ok,no,`Está <b>${ok}</b>.`]),
+  l7Cuento:[['¿Qué hacía la cigarra en verano?','🦗','cantar',['trabajar','dormir']],['¿Qué hacía la hormiga en verano?','🐜','guardar comida',['cantar','bailar']],['¿Adónde fue la cigarra en invierno?','❄️','a casa de la hormiga',['al mar','al colegio']],
+       ['¿Qué aprendió la cigarra?','💡','que no es bueno ser tan vaga',['que las hormigas son malas amigas','que hay que cantar más']],['¿Cómo acaba el cuento?','🤝','se hacen muy amigas',['se enfadan','la cigarra se va']]]
+       .map(([q,e,ok,no])=>[q,e,'',ok,no,`<b>${ok[0].toUpperCase()+ok.slice(1)}</b>.`]),
+  /* U8 · El libro de la selva: sonidos, sinónimos, ¿qué hacen?, cuento */
+  l8Sonido:[['🦁','el león','ruge'],['🐸','la rana','croa'],['🐒','el mono','chilla'],['🐺','el lobo','aúlla'],['🐍','la serpiente','silba'],['🐻','el oso','gruñe'],['🐶','el perro','ladra'],['🐱','el gato','maúlla'],['🐮','la vaca','muge'],['🐑','la oveja','bala']]
+       .map(([e,a,ok],i,arr)=>[`¿Qué hace ${a}?`,e,'',ok,arr.filter(x=>x[2]!==ok).map(x=>x[2]),`${a[0].toUpperCase()+a.slice(1)} <b>${ok}</b>.`]),
+  l8Sinon:[['escapar','huir',['empezar','correr']],['empezar','comenzar',['terminar','huir']],['selva','jungla',['playa','ciudad']],['lleno','repleto',['vacío','roto']],['contento','feliz',['triste','cansado']],
+       ['mirar','observar',['oír','tocar']],['rápido','veloz',['lento','pesado']],['enorme','gigante',['pequeño','corto']],['bonito','precioso',['feo','sucio']]]
+       .map(([w,ok,no])=>[`¿Qué palabra significa lo mismo que «${w}»?`,'🟰','',ok,no,`<b>${w}</b> y <b>${ok}</b> significan lo mismo.`]),
+  l8Hacen:[['El taxista…','🚕','conduce'],['La científica…','🔬','investiga'],['El maestro…','🧑‍🏫','enseña'],['Los estudiantes…','🧒','atienden'],['El cocinero…','🧑‍🍳','cocina'],['La pintora…','🎨','pinta'],['El cartero…','✉️','reparte cartas']]
+       .map(([q,e,ok],i,a)=>[`¿Qué hace? ${q}`,e,'',ok,a.filter(x=>x[2]!==ok).map(x=>x[2]),`${q.replace('…','')} <b>${ok}</b>.`]),
+  l8Selva:[['¿Quién encontró al bebé Mowgli?','👶','Baguira',['Sir Kan','Balú']],['¿Quién fue el maestro de Mowgli?','📚','Balú',['Sir Kan','Baguira']],['¿Con quién creció Mowgli?','🐺','con los lobos',['con los osos','con los monos']],
+       ['¿Quién odiaba a los humanos?','😠','Sir Kan',['Balú','Baguira']],['¿Qué animal era Sir Kan?','🐯','un tigre',['un oso','una pantera']],['¿Qué animal era Balú?','🐻','un oso',['un tigre','un lobo']],['¿Qué animal era Baguira?','🐈‍⬛','una pantera',['un oso','un tigre']]]
+       .map(([q,e,ok,no])=>[q,e,'',ok,no,`<b>${ok}</b>.`]),
+  /* U9 · El mago Gaspar: antónimos, gue/gui/güe/güi, lenguas */
+  l9Anton:[['contenta','triste',['feliz','alegre']],['grande','pequeño',['enorme','alto']],['alto','bajo',['largo','grande']],['día','noche',['tarde','sol']],['frío','caliente',['helado','fresco']],['lleno','vacío',['repleto','roto']],
+       ['abierto','cerrado',['roto','grande']],['rápido','lento',['veloz','corto']],['limpio','sucio',['nuevo','blanco']],['nuevo','viejo',['bonito','limpio']],['arriba','abajo',['encima','dentro']],['encender','apagar',['abrir','mirar']]]
+       .map(([w,ok,no])=>[`¿Qué es lo contrario de «${w}»?`,'↔️','',ok,no,`Lo contrario de <b>${w}</b> es <b>${ok}</b>.`]),
+  l9Gue:[['pingüino','🐧',['pinguino','pingino']],['guitarra','🎸',['gitarra','guiterra']],['juguete','🧸',['jugete','juguette']],['hamburguesa','🍔',['hamburgesa','hamburjesa']],['guisantes','🫛',['gisantes','guisantez']],
+       ['paraguas','☂️',['paragüas','paraguaz']],['guante','🧤',['gante','huante']],['agua','💧',['agüa','aguaa']],['manguera','🧯',['mangera','mangüera']]].filter(x=>x[0]!=='manguera')
+       .map(([ok,e,no])=>ESC_(e,ok,no,`Se escribe <b>${ok}</b>.`)),
+  l9Lengua:[['Buenos días.','castellano'],['Bon dia.','catalán'],['Bo día.','gallego'],['Egun on.','vasco'],['Good morning.','inglés'],['Bonjour.','francés']]
+       .map(([s,ok],i,a)=>[`¿En qué lengua dicen «${s}»?`,'🌍','',ok,a.filter(x=>x[1]!==ok).map(x=>x[1]),`«${s}» es <b>${ok}</b>.`]),
+};
+for(const k in LBANK)G[k]=()=>{const [q,e,shown,ok,no,h]=pick(LBANK[k]);const wrong=shuffle(no).slice(0,2);const opts=[ok,...wrong];
+  return{q,say:q.replace(/<[^>]+>/g,''),v:(e?`<div class="big">${e}</div>`:'')+(shown?`<div class="eq lword">${shown}</div>`:''),
+    o:shuffle(opts).map(x=>({label:x.length<=5?`<span class="num">${x}</span>`:x,value:x})),a:ok,h,wide:opts.some(x=>x.length>16)}};
+
 /* ================= MATEMÁTICAS · Unidad 1 · Los números hasta el 10 ================= */
 const NUMW=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'];
 function shapeSvg(k,c,s=90){const a=`fill="${c}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"`;
@@ -1616,6 +1706,47 @@ const SUBJECTS=[
       {id:'articulos',nm:'Un, una, unos, unas',sb:'un delfín, unas medusas',ico:'🐬',c:'#34ad62',gens:['l3Articulo','l3Articulo','l3Frase']},
       {id:'frases3',nm:'Leo frases',sb:'El pato aletea…',ico:'📖',c:'#ef6aa6',gens:['l3LeeFrase']},
       {id:'materiales',nm:'¿De qué está hecho?',sb:'Madera, metal, tela, vidrio…',ico:'🪵',c:'#f08a3a',gens:['l3Material']},
+    ]},
+    {id:'l-u4',lock:true,nm:'Unidad 4',sb:'R, C y QU, H, G · emociones',worlds:[
+      {id:'erre',nm:'R fuerte y R suave',sb:'ratón, pera · ¿r o rr?',ico:'🦜',c:'#e8483a',gens:['l4R','l4RR']},
+      {id:'cqu',nm:'C o QU',sb:'casa, queso, mosquito',ico:'🧀',c:'#ffc83d',gens:['l4CQ']},
+      {id:'hache',nm:'La H',sb:'helado, hueso, hormiga',ico:'🦴',c:'#7a5cf0',gens:['l4H']},
+      {id:'ge',nm:'GA, GUE, GUI, GÜI',sb:'gato, juguete, pingüino',ico:'🐧',c:'#2f63d6',gens:['l4G']},
+      {id:'emociones',nm:'¿Cómo te sientes?',sb:'Asustado, enfadado, tranquilo…',ico:'😨',c:'#ef6aa6',gens:['l4Emo']},
+      {id:'rimas',nm:'Palabras que riman',sb:'luna y cuna',ico:'🎶',c:'#34ad62',gens:['l4Rima']},
+    ]},
+    {id:'l-u5',lock:true,nm:'Unidad 5',sb:'B, Z, GE y GI, Y, LL · comida',worlds:[
+      {id:'zeta',nm:'ZA, ZO, ZU, CE, CI',sb:'zapato, cebra, cisne',ico:'🦓',c:'#ffc83d',gens:['l5Z']},
+      {id:'be',nm:'La B',sb:'burro, barco, ballena',ico:'🫏',c:'#2f63d6',gens:['l5B']},
+      {id:'yll',nm:'Y o LL',sb:'yate, payaso, llave, silla',ico:'🔑',c:'#7a5cf0',gens:['l5YLL']},
+      {id:'jota',nm:'GE, GI, JE, JI',sb:'gigante, tijeras, jirafa',ico:'🦒',c:'#e8483a',gens:['l5J']},
+      {id:'comida',nm:'Mi comida favorita',sb:'Carne, verdura, pescado…',ico:'🍚',c:'#34ad62',gens:['l5Comida']},
+    ]},
+    {id:'l-u6',lock:true,nm:'Unidad 6',sb:'X, K, W · br, cr, fl, dr… · ¿cómo son?',worlds:[
+      {id:'grupos',nm:'BR, CR, FL, DR…',sb:'brazo, fresa, dragón, globo',ico:'🐉',c:'#e8483a',gens:['l6Grupo','l6Grupo']},
+      {id:'xkw',nm:'X, K y W',sb:'saxofón, kiwi, wifi',ico:'🎷',c:'#7a5cf0',gens:['l6XKW']},
+      {id:'comoson',nm:'¿Cómo son?',sb:'enorme, veloz, ligera…',ico:'🐘',c:'#34ad62',gens:['l6Como']},
+      {id:'signos',nm:'¿ ? y ¡ !',sb:'Preguntas y exclamaciones',ico:'❓',c:'#2f63d6',gens:['l6Signos']},
+    ]},
+    {id:'l-u7',lock:true,nm:'Unidad 7',sb:'La cigarra y la hormiga',worlds:[
+      {id:'cuento7',nm:'El cuento',sb:'La cigarra y la hormiga',ico:'🦗',c:'#34ad62',gens:['l7Cuento']},
+      {id:'mayus',nm:'Mayúscula y punto',sb:'El concierto es un éxito.',ico:'✍️',c:'#2f63d6',gens:['l7Mayus']},
+      {id:'familias',nm:'Familias de palabras',sb:'hormiga, hormiguero',ico:'🐜',c:'#ffc83d',gens:['l7Familia']},
+      {id:'oficios',nm:'¿Quién lo hace?',sb:'Músico, agricultora, obrera…',ico:'🧑‍🌾',c:'#e8483a',gens:['l7Quien']},
+      {id:'estan',nm:'¿Cómo están?',sb:'lleno, enfadado, relajada…',ico:'🥛',c:'#7a5cf0',gens:['l7Estan']},
+    ]},
+    {id:'l-u8',lock:true,nm:'Unidad 8',sb:'El libro de la selva',worlds:[
+      {id:'selva',nm:'El libro de la selva',sb:'Mowgli, Balú, Baguira, Sir Kan',ico:'🐯',c:'#34ad62',gens:['l8Selva']},
+      {id:'sonidos',nm:'¿Qué sonido hacen?',sb:'ruge, croa, aúlla…',ico:'🦁',c:'#ffc83d',gens:['l8Sonido']},
+      {id:'sinonimos',nm:'Significan lo mismo',sb:'escapar = huir',ico:'🟰',c:'#2f63d6',gens:['l8Sinon']},
+      {id:'quehacen',nm:'¿Qué hacen?',sb:'El taxista conduce',ico:'🚕',c:'#e8483a',gens:['l8Hacen']},
+      {id:'cqu8',nm:'CA, CO, CU, QUE, QUI',sb:'queso, cubo, raqueta',ico:'🎾',c:'#7a5cf0',gens:['l4CQ']},
+    ]},
+    {id:'l-u9',lock:true,nm:'Unidad 9',sb:'El mago Gaspar',worlds:[
+      {id:'contrarios',nm:'Palabras contrarias',sb:'contenta ↔ triste',ico:'↔️',c:'#ef6aa6',gens:['l9Anton']},
+      {id:'guegui',nm:'GUE, GUI, GÜE, GÜI',sb:'guitarra, pingüino, paraguas',ico:'🎸',c:'#2f63d6',gens:['l9Gue']},
+      {id:'lenguas',nm:'La lengua que hablamos',sb:'Bon dia, Egun on, Good morning…',ico:'🌍',c:'#34ad62',gens:['l9Lengua']},
+      {id:'preguntas',nm:'¿ ? y ¡ !',sb:'Preguntas y exclamaciones',ico:'❓',c:'#ffc83d',gens:['l6Signos']},
     ]},
   ]},
   {id:'ingles',nm:'English',ico:'🇬🇧',c:'#e8483a',lang:'en',sources:[['all','All'],['academia','Academy'],['cole','School']],temas:[
