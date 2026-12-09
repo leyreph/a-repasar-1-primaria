@@ -990,6 +990,13 @@ const G={
   famPhoto(){const fam=shuffle(V.family).slice(0,5);const t=pick(fam);
     return E(`Find the <em>${t[0].toUpperCase()}</em> in the family photo.`,`Find the ${t[0]} in the family photo.`,`<div class="famphoto">📸</div>`,
       fam.map(a=>({label:emo(a[1]),value:a[0]})),t[0],`The <b>${t[0]}</b> is ${t[1]} (${t[2]}).`,{es:`Busca: ${t[0].toUpperCase()} en la foto de familia.`,cols:5})},
+  /* ---------- Academy · Winter Run (9 Dec): actions + directions, letters A and B ---------- */
+  winterRun(){const a=pick(['run','jump']),d=pick(V.dirs);const act=V.actions.find(x=>x[0]===a);
+    const others=shuffle([...['run','jump'].flatMap(x=>V.dirs.map(y=>`${x[0].toUpperCase()+x.slice(1)} ${y[0]}!`))].filter(x=>x!==`${a[0].toUpperCase()+a.slice(1)} ${d[0]}!`)).slice(0,2);const ok=`${a[0].toUpperCase()+a.slice(1)} ${d[0]}!`;
+    return E('Winter Run! What do you do?',ok,`<div class="row"><span style="font-size:80px">${act[1]}</span><span style="font-size:70px">${d[1]}</span><span style="font-size:50px">❄️</span></div>`,shuffle([ok,...others]).map(x=>({label:x,value:x})),ok,
+      `<b>${ok}</b> (${act[2]} hacia ${d[2]})`,{es:'Mira el dibujo y la flecha: ¿qué acción y hacia dónde?'})},
+  letterAB(){const W=[['apple','🍎','A'],['ant','🐜','A'],['alligator','🐊','A'],['astronaut','🧑‍🚀','A'],['ball','⚽','B'],['bike','🚲','B'],['banana','🍌','B'],['bear','🐻','B'],['book','📖','B'],['bus','🚌','B'],['bird','🐦','B'],['airplane','✈️','A']];
+    const [w,e,l]=pick(W);return E(`<em>${w}</em> — A or B?`,`${w}. Does it start with A or B?`,bigv(e),[{label:'<span class="num">A a</span>',value:'A'},{label:'<span class="num">B b</span>',value:'B'}],l,`<b>${w}</b> starts with <b>${l}</b>.`,{es:`¿«${w}» empieza por A o por B?`})},
   /* ---------- Academy Unit 3 · weather ---------- */
   weatherWhat(){const {ans,set}=choose(V.weather);
     return E("What's the weather like?","What's the weather like?",bigv(ans[1]),set.map(a=>({label:`It's ${a[0]}.`,value:a[0]})),ans[0],`<b>${ans[3]}</b> ${ans[1]} (${ans[4]})`,{es:'¿Qué tiempo hace?'})},
@@ -2214,6 +2221,7 @@ const SUBJECTS=[
       {id:'schoolcount',nm:'Count them!',sb:'How many crayons?',ico:'🖍️',c:'#34ad62',gens:['schoolCount','schoolWhat']},
       {id:'weather',nm:'The weather',sb:'Sunny, rainy, cloudy…',ico:'🌦️',c:'#2f63d6',gens:['weatherWhat','weatherTouch']},
       {id:'test',nm:'Test practice',sb:'Colours + school supplies: English ↔ Spanish, spelling',ico:'📝',c:'#7a5cf0',gens:['testEsEn','testEnEs','testSpell']},
+      {id:'winterrun',nm:'Winter Run',sb:'Run left! Jump right! · A and B',ico:'❄️',c:'#e8483a',gens:['winterRun','winterRun','letterAB']},
     ]},
     {id:'ic-family',src:'cole',nm:'Unit 2 · Family',sb:'School · Open Up 1',worlds:[
       {id:'family',nm:'My family',sb:'Mum, dad, aunty, uncle, cousin…',ico:'👨‍👩‍👧‍👦',c:'#ef6aa6',gens:['famWhat','famTouch','famTouch']},
