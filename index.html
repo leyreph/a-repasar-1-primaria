@@ -990,6 +990,14 @@ const G={
   famPhoto(){const fam=shuffle(V.family).slice(0,5);const t=pick(fam);
     return E(`Find the <em>${t[0].toUpperCase()}</em> in the family photo.`,`Find the ${t[0]} in the family photo.`,`<div class="famphoto">📸</div>`,
       fam.map(a=>({label:emo(a[1]),value:a[0]})),t[0],`The <b>${t[0]}</b> is ${t[1]} (${t[2]}).`,{es:`Busca: ${t[0].toUpperCase()} en la foto de familia.`,cols:5})},
+  /* ---------- Academy · personal pronouns (14 Dec) ---------- */
+  proWhat(){const P=[['I','🙋‍♀️','yo','Me señalo a mí'],['you','🫵','tú','Te señalo a ti'],['he','👦','él','Un chico'],['she','👧','ella','Una chica'],['it','🐶','eso (un animal o una cosa)','Un animal o una cosa'],['we','🙋‍♀️👫','nosotros','Yo y mis amigos'],['they','👨‍👩‍👧','ellos / ellas','Otras personas']];
+    const k=Math.random();const {ans,set}=choose(P,3);
+    if(k<.5)return E('Which pronoun?',ans[0],bigv(ans[1]),set.map(a=>({label:a[0],value:a[0]})),ans[0],`<b>${ans[0]}</b> = ${ans[2]}.`,{es:`¿Qué pronombre es? Pista: ${ans[3].toLowerCase()}.`});
+    return E(`What is <em>${ans[2]}</em> in English?`,`What is ${ans[2]} in English?`,bigv(ans[1]),set.map(a=>({label:a[0],value:a[0]})),ans[0],`${ans[2]} = <b>${ans[0]}</b>.`,{es:`¿Cómo se dice «${ans[2]}» en inglés?`})},
+  proFamily(){const W=[['mum','👩','she'],['dad','🧔','he'],['sister','👧','she'],['brother','👦','he'],['grandma','👵','she'],['grandad','👴','he'],['the cat','🐱','it'],['the dog','🐶','it'],['the book','📖','it'],['the pencil','✏️','it'],['mum and dad','👩🧔','they'],['my brother and I','👦🙋‍♀️','we'],['the crayons','🖍️🖍️','they']];
+    const [w,e,ok]=pick(W);const opts=shuffle(['he','she','it','we','they'].filter(x=>x!==ok)).slice(0,2);
+    return E(`<em>${w}</em> → which pronoun?`,`${w}. Which pronoun?`,bigv(e),shuffle([ok,...opts]).map(x=>({label:x,value:x})),ok,`${w} → <b>${ok}</b>.`,{es:`¿Qué pronombre usamos para «${w}»? he = él, she = ella, it = animal o cosa, we = nosotros, they = ellos.`})},
   /* ---------- Academy · Winter Run (9 Dec): actions + directions, letters A and B ---------- */
   winterRun(){const a=pick(['run','jump']),d=pick(V.dirs);const act=V.actions.find(x=>x[0]===a);
     const others=shuffle([...['run','jump'].flatMap(x=>V.dirs.map(y=>`${x[0].toUpperCase()+x.slice(1)} ${y[0]}!`))].filter(x=>x!==`${a[0].toUpperCase()+a.slice(1)} ${d[0]}!`)).slice(0,2);const ok=`${a[0].toUpperCase()+a.slice(1)} ${d[0]}!`;
@@ -2221,6 +2229,7 @@ const SUBJECTS=[
       {id:'schoolcount',nm:'Count them!',sb:'How many crayons?',ico:'🖍️',c:'#34ad62',gens:['schoolCount','schoolWhat']},
       {id:'weather',nm:'The weather',sb:'Sunny, rainy, cloudy…',ico:'🌦️',c:'#2f63d6',gens:['weatherWhat','weatherTouch']},
       {id:'test',nm:'Test practice',sb:'Colours + school supplies: English ↔ Spanish, spelling',ico:'📝',c:'#7a5cf0',gens:['testEsEn','testEnEs','testSpell']},
+      {id:'pronouns',nm:'I, you, he, she…',sb:'Personal pronouns',ico:'🙋',c:'#2f63d6',gens:['proWhat','proFamily','proFamily']},
       {id:'winterrun',nm:'Winter Run',sb:'Run left! Jump right! · A and B',ico:'❄️',c:'#e8483a',gens:['winterRun','winterRun','letterAB']},
     ]},
     {id:'ic-family',src:'cole',nm:'Unit 2 · Family',sb:'School · Open Up 1',worlds:[
