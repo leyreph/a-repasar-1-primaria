@@ -586,7 +586,7 @@ const V={
   forest:[['mountains','⛰️','montañas'],['forest','🌲','bosque'],['lake','🏞️','lago'],['forest park','🧗‍♀️','parque de aventura']],
   /* School · Open Up 1 · special days (Happy Birthday, Happy Christmas, Happy Easter) */
   birthday:[['birthday cake','🎂','tarta de cumpleaños'],['present','🎁','regalo'],['party hat',PARTYHAT_SVG,'gorro de fiesta'],['balloon','🎈','globo'],['party bag','🛍️','bolsa de chuches'],['birthday card','💌','tarjeta de cumpleaños']],
-  christmas:[['stocking','🧦','calcetín de Navidad'],['bell','🔔','campana'],['star','⭐','estrella'],['cracker',CRACKER_SVG,'petardo de Navidad'],['reindeer','🦌','reno'],['Christmas tree','🎄','árbol de Navidad']],
+  christmas:[['Santa Claus','🎅','Papá Noel'],['elf','🧝','elfo'],['snowman','⛄','muñeco de nieve'],['present','🎁','regalo'],['stocking','🧦','calcetín de Navidad'],['bell','🔔','campana'],['star','⭐','estrella'],['cracker',CRACKER_SVG,'petardo de Navidad'],['reindeer','🦌','reno'],['Christmas tree','🎄','árbol de Navidad']],
   easter:[['lamb','🐑','corderito'],['Easter egg',EGG_SVG,'huevo de Pascua'],['chick','🐣','pollito'],['bunny','🐰','conejito'],['Easter basket','🧺','cesta de Pascua'],['flower','🌼','flor']],
   /* Unit 1 · Culture: eco-friendly transport */
   transport:[['bike','🚲','bici'],['scooter','🛴','patinete'],['electric car','<span class="toyv">🚗<i>⚡</i></span>','coche eléctrico'],
@@ -2191,8 +2191,8 @@ const SUBJECTS=[
     ]},
   ]},
   {id:'ingles',nm:'English',ico:'🇬🇧',c:'#e8483a',lang:'en',sources:[['all','All'],['academia','Academy'],['cole','School']],temas:[
-    {id:'ic-special',src:'cole',nm:'Special days',sb:'School · Open Up 1',worlds:[
-      {id:'christmas',nm:'Happy Christmas',sb:'Stocking, bell, reindeer…',ico:'🎄',c:'#e8483a',gens:['spWhat_christmas','spTouch_christmas','spIsIt_christmas','spGreet']},
+    {id:'ic-special',src:['cole','academia'],nm:'Special days',sb:'School + Academy',worlds:[
+      {id:'christmas',nm:'Happy Christmas',sb:'Santa, elf, snowman, reindeer… (school + academy)',ico:'🎄',c:'#e8483a',gens:['spWhat_christmas','spTouch_christmas','spIsIt_christmas','spGreet']},
       {id:'birthday',nm:'Happy Birthday',sb:'Cake, present, balloon…',ico:'🎂',c:'#ef6aa6',gens:['spWhat_birthday','spTouch_birthday','spIsIt_birthday']},
       {id:'easter',nm:'Happy Easter',sb:'Lamb, chick, bunny…',ico:'🐣',c:'#34ad62',gens:['spWhat_easter','spTouch_easter','spIsIt_easter']},
     ]},
@@ -2404,7 +2404,8 @@ function applyLocks(){SUBJECTS.forEach(s=>{const all=s.allTemas=s.allTemas||s.te
 applyLocks();
 const LOCKV={pets:'ic-u3',petcare:'ic-u3',petadj:'ic-u3',bag:'ic-u4',beach:'ic-u4',clothes:'ic-u4',food:'ic-u5',fruit:'ic-u5',market:'ic-u5',active:'ic-u6',forest:'ic-u6'};
 const temaHasContent=t=>t.worlds&&t.worlds.length;
-function visibleTemas(s){return s.temas.filter(t=>!s.sources||cfg.src==='all'||t.src===cfg.src)}
+const srcOk=(t)=>cfg.src==='all'||t.src===cfg.src||(Array.isArray(t.src)&&t.src.includes(cfg.src));
+function visibleTemas(s){return s.temas.filter(t=>!s.sources||srcOk(t))}
 function worldsOf(temas){return temas.flatMap(t=>t.worlds.map(w=>({t,w})))}
 
 function renderHome(){
@@ -2450,7 +2451,7 @@ function renderSubject(id){
           <span class="wbest">${b!=null?'⭐'+b:''}</span></button>`}).join('')+`</div>`+
 `</details>`;
   });
-  const lk=(s.locked||[]).filter(t=>!s.sources||cfg.src==='all'||t.src===cfg.src);
+  const lk=(s.locked||[]).filter(t=>!s.sources||srcOk(t));
   if(lk.length)h+=`<div class="locks"><p class="lockhd">${s.lang==='en'?'🔒 Coming soon':'🔒 Próximamente'}</p>`+lk.map(t=>`<button class="ulock" type="button" data-lock="${t.id}"><span>🔒</span><span class="uhead"><b>${t.nm}</b><small>${t.sb} · ${s.lang==='en'?'Ask a grown-up to unlock it':'Pide a un adulto que la desbloquee'}</small></span></button>`).join('')+`</div>`;
   $('temas').innerHTML=h;show('subject');
 }
